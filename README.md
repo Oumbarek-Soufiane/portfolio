@@ -10,7 +10,10 @@ Live: https://oumbarek-soufiane.github.io/portfolio/
     npm run dev
 
 ## Deploy to GitHub Pages
-    npm run deploy      # builds and publishes dist/ to the gh-pages branch
+This repository (portfolio-source) is private. The live site is served from the
+public repository Oumbarek-Soufiane/portfolio, which only contains the built files.
+
+    npm run deploy      # builds and publishes dist/ to portfolio (gh-pages branch, no history)
 
 ## Where to edit
 - `src/data/projects.js` — all case studies (text, images, chapters)
