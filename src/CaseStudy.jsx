@@ -60,7 +60,7 @@ function Block({ b, onZoom }) {
     case 'fig': return <Fig {...b} onZoom={onZoom} />;
     case 'gal':
       return (
-        <div className={'gal' + (b.cols === 3 ? ' three' : '')}>
+        <div className={'gal' + (b.cols === 3 ? ' three' : b.cols === 4 ? ' four' : '')}>
           {b.items.map((g, i) => <Fig key={i} {...g} onZoom={onZoom} />)}
         </div>
       );

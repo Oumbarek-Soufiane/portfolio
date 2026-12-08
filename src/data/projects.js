@@ -642,6 +642,22 @@ export const projects = [
         ],
       },
       {
+        id: 'wireframes', label: 'Wireframes',
+        title: 'Structure first: low-fidelity wireframes.',
+        blocks: [
+          { t: 'p', html: 'Before colour and imagery, I laid out each key screen in greyscale to settle hierarchy, navigation and the position of the main actions — the persistent sidebar, the live player with its chat panel, and the NOTA AI suggestion cards.' },
+          { t: 'gal', cols: 4, items: [
+            { src: A('nf-wf-landing.png'), title: 'Landing' }, { src: A('nf-wf-login.png'), title: 'Log in' },
+            { src: A('nf-wf-signup.png'), title: 'Sign up' }, { src: A('nf-wf-find.png'), title: 'Find account' },
+            { src: A('nf-wf-home.png'), title: 'Home / Artist' }, { src: A('nf-wf-ai.png'), title: 'NOTA AI' },
+            { src: A('nf-wf-live.png'), title: 'Live + chat' }, { src: A('nf-wf-profile.png'), title: 'Profile' },
+          ]},
+          { t: 'h3', text: 'Wireframe user flow' },
+          { t: 'p', html: 'Orange boxes mark the element the user taps; arrows show where it leads.' },
+          { t: 'fig', src: A('nf-flow-wireframe.png'), title: 'Wireframe user flow', cap: 'landing → log in → sign up / find account → home → NOTA AI → join a live → profile' },
+        ],
+      },
+      {
         id: 'ai', label: 'NOTA AI',
         title: 'An AI section that knows who you want to hear.',
         blocks: [
@@ -659,6 +675,7 @@ export const projects = [
         id: 'hifi', label: 'Hi-fi screen flow',
         title: 'The final screens, in the order users meet them.',
         blocks: [
+          { t: 'fig', src: A('nf-flow-hifi.png'), title: 'Hi-fi user flow', cap: 'tap targets highlighted in orange — landing → log in → sign up / find account → home → albums → live → profile' },
           { t: 'screenflow', title: 'Onboarding & account', items: [
             { src: A('nf-landing.jpg'), title: 'Landing' }, { src: A('nf-hottest.jpg'), title: 'The Hottest Songs' }, { src: A('nf-features.jpg'), title: 'Features' },
             { src: A('nf-login.jpg'), title: 'Log in' }, { src: A('nf-signup.jpg'), title: 'Sign up' }, { src: A('nf-find.jpg'), title: 'Find your account' },
