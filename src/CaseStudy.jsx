@@ -149,6 +149,41 @@ function Block({ b, onZoom }) {
           </div>
         </div>
       );
+    case 'stats':
+      return (
+        <div className="stats4">
+          {b.items.map((st, i) => (
+            <div key={i}><b>{st.b}</b><span>{st.s}</span><a href={st.href} target="_blank" rel="noopener">{st.src} ↗</a></div>
+          ))}
+        </div>
+      );
+    case 'personas':
+      return (
+        <div className="personas">
+          {b.items.map((pp) => (
+            <div className="persona" key={pp.name}>
+              <div className="pp-head">
+                <div className="pp-av">{pp.name[0]}</div>
+                <div><b>{pp.name}, {pp.age}</b><span>{pp.role}</span></div>
+              </div>
+              <p className="pp-q">“{pp.quote}”</p>
+              <div className="pp-cols">
+                <div><small>Goals</small><ul>{pp.goals.map((g) => <li key={g}>{g}</li>)}</ul></div>
+                <div><small>Frustrations</small><ul>{pp.pains.map((g) => <li key={g}>{g}</li>)}</ul></div>
+              </div>
+              <div className="pp-help"><small>How SafeSurf helps</small>{pp.help}</div>
+              <div className="pp-ev"><small>Based on</small>{pp.evidence}</div>
+            </div>
+          ))}
+        </div>
+      );
+    case 'sources':
+      return (
+        <div className="sources">
+          <small>Sources</small>
+          <ol>{b.items.map((it) => <li key={it.href}><a href={it.href} target="_blank" rel="noopener">{it.title}</a> — {it.pub}</li>)}</ol>
+        </div>
+      );
     case 'chips': return <div className="chips">{b.items.map((c) => <span key={c}>{c}</span>)}</div>;
     default: return null;
   }

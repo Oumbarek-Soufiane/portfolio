@@ -320,6 +320,68 @@ export const projects = [
         ],
       },
       {
+        id: 'challenge', label: 'Challenge & solution',
+        title: 'Three UX problems, three answers.',
+        blocks: [
+          { t: 'ch', items: [
+            { a: 'Photos can’t show fit or movement', ad: 'Shoppers hesitate because a still image hides how a garment drapes and moves on a body.', b: 'Video on every product', bd: 'Silent, looping runway videos on catalog cards, product pages, recommendations and even the admin dashboard.' },
+            { a: 'Too many steps to buy', ad: 'Opening a product page, choosing a size and adding to bag takes three clicks and breaks browsing flow.', b: 'Hover quick-shop', bd: 'Hovering a card reveals the sizes and an “Add to bag” button — one click, without leaving the catalog.' },
+            { a: 'Admins juggle heavy media', ad: 'Uploading large videos is slow and error-prone, and broken files would break the storefront.', b: 'A guided upload flow', bd: 'Drag-and-drop previews, MP4/WebM/MOV only, 200 MB limit, then the product is published atomically.' },
+          ]},
+        ],
+      },
+      {
+        id: 'sitemap', label: 'Site map',
+        title: 'A storefront for shoppers, a back-office for admins.',
+        blocks: [
+          { t: 'sitemap', root: 'FashionFlow', children: [
+            { label: 'Landing gateway', children: ['Blurred hero video', 'Click to Enter', 'Welcome voiceover'] },
+            { label: 'Home', children: ['Featured collection', 'New arrivals', 'Picked for you'] },
+            { label: 'Categories', children: ['Formal', 'Casual', 'Traditional', 'Sport', 'Accessories'] },
+            { label: 'Catalog', accent: true, children: ['Filters & price', 'Sort', 'Video cards', 'Hover quick-shop'] },
+            { label: 'Product', children: ['Video variants', 'Ratings', 'Similar products'] },
+            { label: 'Checkout', accent: true, children: ['Shipping', 'Payment', 'Confirmation'] },
+            { label: 'Account', children: ['Log in / Google', 'Order history', 'EN · FR · AR'] },
+            { label: 'Admin panel', children: ['Dashboard', 'Products + video upload', 'Categories', 'Orders', 'Users'] },
+          ]},
+        ],
+      },
+      {
+        id: 'userflow', label: 'User flows',
+        title: 'From first glance to order — and back-office.',
+        blocks: [
+          { t: 'userflow', title: 'Flow 1 — Discover and add to bag', legend: true, steps: [
+            { label: 'Landing', type: 'start' }, { label: 'Click to Enter', type: 'action' }, { label: 'Home', type: 'screen' }, { label: 'Category', type: 'screen' },
+            { label: 'Catalog', type: 'screen' }, { label: 'Hover a card', type: 'action' }, { label: 'Size in stock?', type: 'decision' }, { label: 'Add to bag', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 2 — Checkout', steps: [
+            { label: 'Bag', type: 'start' }, { label: 'Shipping details', type: 'screen' }, { label: 'Payment', type: 'screen' }, { label: 'Paid?', type: 'decision' },
+            { label: 'Order confirmed', type: 'screen' }, { label: 'View my orders', type: 'action' }, { label: 'Order history', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 3 — Admin publishes a product', steps: [
+            { label: 'Admin log in', type: 'start' }, { label: 'Products', type: 'screen' }, { label: 'Add product', type: 'action' }, { label: 'Drop videos', type: 'action' },
+            { label: 'Format & size OK?', type: 'decision' }, { label: 'Publish', type: 'action' }, { label: 'Live in catalog', type: 'start' },
+          ]},
+        ],
+      },
+      {
+        id: 'wireframes', label: 'Wireframes',
+        title: 'Lo-fi wireframes: structure before style.',
+        blocks: [
+          { t: 'p', html: 'Greyscale wireframes of the shopper journey and the admin back-office, laid out to the same grid as the final screens.' },
+          { t: 'gal', cols: 4, items: [
+            { src: A('ff-wf-login.png'), title: 'Log in' }, { src: A('ff-wf-home.png'), title: 'Home' }, { src: A('ff-wf-categories.png'), title: 'Categories' }, { src: A('ff-wf-catalog.png'), title: 'Catalog + quick-shop' },
+            { src: A('ff-wf-shipping.png'), title: 'Shipping' }, { src: A('ff-wf-payment.png'), title: 'Payment' }, { src: A('ff-wf-confirmed.png'), title: 'Order confirmed' }, { src: A('ff-wf-orders.png'), title: 'Order history' },
+          ]},
+          { t: 'gal', items: [
+            { src: A('ff-wf-admindash.png'), title: 'Admin · Dashboard' }, { src: A('ff-wf-adminadd.png'), title: 'Admin · Add product (video upload)' },
+          ]},
+          { t: 'h3', text: 'Wireframe user flow' },
+          { t: 'p', html: 'Orange boxes mark what the shopper clicks; arrows show where it leads.' },
+          { t: 'fig', src: A('ff-flow-wireframe.png'), title: 'Wireframe user flow', cap: 'log in → home → category → quick-shop → shipping → payment → confirmed → order history' },
+        ],
+      },
+      {
         id: 'design', label: 'UI/UX design',
         title: 'Editorial visual identity & spatial hierarchy.',
         blocks: [
@@ -345,17 +407,16 @@ export const projects = [
         ],
       },
       {
-        id: 'screens', label: 'Key screens',
-        title: 'The storefront, checkout and admin CMS.',
+        id: 'hifi', label: 'Hi-fi screen flow',
+        title: 'The final storefront, click by click.',
         blocks: [
-          { t: 'fig', src: A('ff-100.jpg'), title: 'Category gateway', cap: 'Formal, Casual, Traditional, Sport and Accessories, each with a moving preview' },
-          { t: 'gal', items: [
-            { src: A('ff-15.jpg'), title: 'Landing', cap: 'ambient hero with language switcher' },
-            { src: A('ff-grid.jpg'), title: 'Catalog', cap: 'filters, sorting and video product cards' },
-            { src: A('ff-130.jpg'), title: 'Checkout', cap: 'secure payment with order summary' },
-            { src: A('ff-220.jpg'), title: 'Order history', cap: 'past purchases and shipment tracking' },
-            { src: A('ff-250.jpg'), title: 'Admin · Products', cap: 'catalog management' },
-            { src: A('ff-280.jpg'), title: 'Admin · Orders', cap: 'status pipeline from pending to delivered' },
+          { t: 'fig', src: A('ff-flow-hifi.png'), title: 'Hi-fi user flow', cap: 'Log in → Shop now → Casual Wear → Add to bag → Payment → Pay → View my orders' },
+          { t: 'screenflow', title: 'Shopper journey', items: [
+            { src: A('ff-15.jpg'), title: 'Landing gateway' }, { src: A('ff-home.jpg'), title: 'Home' }, { src: A('ff-100.jpg'), title: 'Categories' },
+            { src: A('ff-catalog.jpg'), title: 'Quick-shop' }, { src: A('ff-130.jpg'), title: 'Payment' }, { src: A('ff-confirmed.jpg'), title: 'Confirmed' }, { src: A('ff-220.jpg'), title: 'Order history' },
+          ]},
+          { t: 'screenflow', title: 'Admin journey', items: [
+            { src: A('ff-admindash.jpg'), title: 'Dashboard' }, { src: A('ff-250.jpg'), title: 'Products' }, { src: A('ff-adminadd.jpg'), title: 'Add product + videos' }, { src: A('ff-280.jpg'), title: 'Orders pipeline' },
           ]},
         ],
       },
@@ -393,7 +454,7 @@ export const projects = [
         ],
       },
       {
-        id: 'challenges', label: 'Challenges',
+        id: 'challenges', label: 'Engineering challenges',
         title: 'Problems I hit, and how I solved them.',
         blocks: [
           { t: 'ch', items: [
@@ -411,105 +472,166 @@ export const projects = [
     id: 'safesurf',
     title: 'SafeSurf Kids',
     card: 'Real-time nudity & violence detection',
-    summary: 'A Chrome extension that uses AI to scan and block harmful images in real time. Presented at the Google DeepMind Hackathon.',
+    summary: 'A Chrome extension designed for the Google DeepMind Hackathon: AI checks every image as the page loads, blurs it until it’s safe, and blocks nudity or violence with a clear reason.',
     tag: 'AI · Browser extension',
     cats: ['ai', 'full', 'ux'],
     thumb: { video: A('safesurf.mp4'), poster: A('safesurf.jpg') },
     kicker: 'Case study · AI · Google DeepMind Hackathon',
     h1: ['SafeSurf Kids — an AI shield that ', 'blocks harmful images', ' before children see them'],
-    lead: 'A Google Chrome extension that scans every image on a page in real time, blurs it until it’s judged safe, and replaces nudity or violence with a clear explanation — with a parent PIN so only adults can turn protection off.',
+    lead: 'A Google Chrome extension designed and built for the <strong>Google DeepMind Hackathon</strong>. It scans every image on a page in real time, keeps it blurred until it’s judged safe, and replaces nudity or violence with a plain-language explanation — with a parent PIN so only adults can turn protection off.',
     meta: [
       ['Role', 'Software Engineer & UX/UI Designer'],
-      ['Timeline', 'Jan — Feb 2026'],
+      ['Event', 'Google DeepMind Hackathon · Jan — Feb 2026'],
       ['Stack', 'Chrome Extension · JavaScript · Multimodal AI vision'],
-      ['Showcase', 'Google DeepMind Hackathon'],
+      ['Users', 'Parents and children aged 8–13'],
     ],
     cover: { video: A('safesurf-demo.mp4'), poster: A('ss-blocked.jpg') },
     chapters: [
       {
-        id: 'context', label: 'Context & research',
-        title: 'Harmful images don’t only live on “bad” websites.',
+        id: 'research', label: 'Research',
+        title: 'Harmful images reach children without them looking.',
         blocks: [
-          { t: 'p', html: 'Children browse social feeds, news sites and image-heavy pages where a violent or explicit picture can appear between two harmless posts. Most parental controls work at the <strong>website level</strong> — they block whole domains or keywords — so they miss harmful images on otherwise safe pages, and over-block useful ones.' },
-          { t: 'cards', cols: 3, items: [
-            { ic: 'globe', title: 'Mixed feeds', text: 'Safe and unsafe content sit side by side on the same page.' },
-            { ic: 'list', title: 'Blocklists fall short', text: 'URL and keyword filters can’t “see” what an image actually shows.' },
-            { ic: 'users', title: 'Parents need control', text: 'Protection must stay on — unless a parent decides otherwise.' },
+          { t: 'p', html: 'Before designing, I looked at published research on what children actually see online. The pattern was consistent: violent and explicit images reach children <strong>accidentally</strong>, through feeds and recommendations — often while they are still in primary school.' },
+          { t: 'stats', items: [
+            { b: '247 / 247', s: 'children aged 8–17 interviewed for Ofcom all came across violent content online — many first at primary school.', src: 'Ofcom, 2024', href: 'https://www.ofcom.org.uk/online-safety/protecting-children/encountering-violent-online-content-starts-at-primary-school' },
+            { b: '15%', s: 'of US teens first saw online pornography at age 10 or younger; the average age was 12.', src: 'Common Sense Media, 2023', href: 'https://www.commonsensemedia.org/press-releases/new-report-reveals-truths-about-how-teens-engage-with-pornography' },
+            { b: '58%', s: 'of teens surveyed had come across online pornography accidentally.', src: 'Common Sense Media, 2023', href: 'https://issuu.com/media-house/docs/2022-teens-and-pornography-final-web' },
+            { b: '46%', s: 'of parents of teens are extremely or very worried their teen will be exposed to explicit content.', src: 'Pew Research Center, 2022', href: 'https://www.pewresearch.org/?p=8129' },
+          ]},
+          { t: 'p', html: 'England’s Children’s Commissioner reached the same conclusion: violent content is being <strong>served up to children</strong> by platforms rather than sought out by them — some as young as six. Website blocklists can’t solve that, because the harmful picture sits on an otherwise ordinary page.' },
+        ],
+      },
+      {
+        id: 'personas', label: 'Personas',
+        title: 'Who SafeSurf is for.',
+        blocks: [
+          { t: 'p', html: 'Three proto-personas built from the research above. They are <strong>composites, not real individuals</strong> — each one combines the behaviours and worries the studies describe.' },
+          { t: 'personas', items: [
+            { name: 'Nadia', age: 38, role: 'Mother of two (8 and 11) · works full-time', quote: 'I can’t sit next to them every time they open a browser.',
+              goals: ['Protection that stays on by itself', 'Simple setup, no technical skills', 'Know what was blocked and why'],
+              pains: ['Blocking whole sites also blocks school resources', 'Kids switch settings off', 'Can’t see what they actually saw'],
+              help: 'A parent PIN locks protection on, and the dashboard shows how many images were scanned and blocked.',
+              evidence: 'Explicit content ranks among parents’ top worries about teens on social media (Pew, 2022).' },
+            { name: 'Yassine', age: 10, role: 'Primary school pupil · browses videos and feeds', quote: 'I wasn’t looking for it — it just showed up.',
+              goals: ['Watch videos and browse for school and fun', 'Not be scared by what appears'],
+              pains: ['Violent clips appear in feeds without warning', 'Feels upset but rarely tells anyone', 'No control over what is suggested'],
+              help: 'Images stay blurred until the AI clears them, so a violent picture never reaches the screen.',
+              evidence: 'Children described violent content as “unavoidable” and said they felt they had no control over it (Ofcom, 2024).' },
+            { name: 'Lina', age: 13, role: 'Middle-school student · researches homework online', quote: 'I don’t want to see that stuff — I just want to do my homework.',
+              goals: ['Use normal websites without surprises', 'Keep some independence online'],
+              pains: ['Explicit images pop up on unrelated pages', 'Full-site blocking gets in the way of homework'],
+              help: 'Only the harmful image is replaced, with a calm explanation — the rest of the page keeps working.',
+              evidence: 'More than half of teens first saw pornography by age 13, and much exposure is accidental (Common Sense Media, 2023).' },
+          ]},
+          { t: 'sources', items: [
+            { title: 'Encountering violent online content starts at primary school', pub: 'Ofcom, March 2024', href: 'https://www.ofcom.org.uk/online-safety/protecting-children/encountering-violent-online-content-starts-at-primary-school' },
+            { title: 'New report reveals truths about how teens engage with pornography', pub: 'Common Sense Media, 2023', href: 'https://www.commonsensemedia.org/press-releases/new-report-reveals-truths-about-how-teens-engage-with-pornography' },
+            { title: 'Teens and Pornography (full report)', pub: 'Common Sense Media, 2022', href: 'https://issuu.com/media-house/docs/2022-teens-and-pornography-final-web' },
+            { title: 'Parents of teens and social media concerns', pub: 'Pew Research Center, 2022', href: 'https://www.pewresearch.org/?p=8129' },
+            { title: 'Children see violent pornography by accident, via social media and as young as six', pub: 'Children’s Commissioner for England, 2025', href: 'https://www.childrenscommissioner.gov.uk/news-and-blogs/press-notice-children-see-violent-pornography-by-accident-via-social-media-and-as-young-as-six-new-research-from-the-childrens-commissioner-reveals' },
           ]},
         ],
       },
       {
-        id: 'problem', label: 'Problem & goals',
+        id: 'problem', label: 'Problem & solution',
         title: 'Filter the image, not the website.',
         blocks: [
           { t: 'quote', text: '“How can the browser protect children from harmful images on any page, in real time, without parents having to block entire websites?”' },
-          { t: 'h3', text: 'Design goals' },
-          { t: 'cards', cols: 2, items: [
-            { ic: '1', title: 'Safe by default', text: 'Every image is blurred first and only revealed once it’s judged safe.' },
-            { ic: '2', title: 'Explain, don’t just hide', text: 'Blocked images show a short, plain-language reason.' },
-            { ic: '3', title: 'Friction for adults only', text: 'A parent PIN is required to pause protection; children browse normally.' },
-            { ic: '4', title: 'Visible status', text: 'A dashboard shows protection status and what has been scanned and blocked.' },
+          { t: 'ch', items: [
+            { a: 'Harm hides on ordinary pages', ad: 'Blocklists and keyword filters judge the website, not the picture, so they miss harmful images on safe sites and over-block useful ones.', b: 'Judge every image with AI', bd: 'A multimodal vision model checks each image for nudity and violence as the page loads.' },
+            { a: 'A split second is enough', ad: 'If an image is checked after it appears, the child has already seen it.', b: 'Safe by default', bd: 'Images are blurred immediately and only revealed once they are cleared.' },
+            { a: 'Children switch protection off', ad: 'Settings a child can change offer little real protection.', b: 'A parent PIN', bd: 'Pausing protection requires the parent’s PIN; a paused state is shown clearly in red.' },
           ]},
         ],
       },
       {
-        id: 'how', label: 'How it works',
-        title: 'Scan → judge → reveal or block, on every image.',
+        id: 'sitemap', label: 'Extension map',
+        title: 'Two surfaces: the parent’s popup and the child’s page.',
         blocks: [
-          { t: 'flow', items: [
-            { title: 'Page loads', text: 'The extension finds the images on the page' },
-            { title: 'Blur + “Scanning…”', text: 'Images stay blurred while they are checked' },
-            { title: 'AI vision check', text: 'A multimodal model classifies nudity & violence' },
-            { title: 'Reveal or block', text: 'Safe images unblur; unsafe ones get a BLOCKED card' },
+          { t: 'sitemap', root: 'SafeSurf Kids', children: [
+            { label: 'Parent popup', accent: true, children: ['Set up parent PIN', 'Protection status', 'Pause (PIN required)', 'Resume protection', 'Scan & block counters'] },
+            { label: 'On the page', accent: true, children: ['Blur on load', '“Scanning…” badge', 'Reveal safe images', 'BLOCKED card + reason', 'Video blocking'] },
+            { label: 'Background', children: ['Send image to AI model', 'Verdict + reason', 'Update counters'] },
           ]},
-          { t: 'gal', items: [
-            { src: A('ss-blur.jpg'), title: 'Scanning', cap: 'the feed is blurred while images are analysed' },
-            { src: A('ss-blocked.jpg'), title: 'Blocked', cap: '“a threatening figure in a hood holding a large knife” — replaced with a reason' },
+        ],
+      },
+      {
+        id: 'userflow', label: 'User flows',
+        title: 'One flow for parents, one for children.',
+        blocks: [
+          { t: 'userflow', title: 'Flow 1 — Parent sets up protection', legend: true, steps: [
+            { label: 'Open SafeSurf', type: 'start' }, { label: 'Set parent PIN', type: 'screen' }, { label: 'Enter & confirm PIN', type: 'action' },
+            { label: 'PINs match?', type: 'decision' }, { label: 'You are protected', type: 'start' },
           ]},
+          { t: 'userflow', title: 'Flow 2 — Child browses (automatic)', steps: [
+            { label: 'Page loads', type: 'start' }, { label: 'Images blurred', type: 'screen' }, { label: 'AI checks each image', type: 'action' },
+            { label: 'Safe?', type: 'decision' }, { label: 'Reveal  /  BLOCKED + reason', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 3 — Parent pauses and resumes', steps: [
+            { label: 'Dashboard', type: 'start' }, { label: 'Pause protection', type: 'action' }, { label: 'Parent PIN required', type: 'screen' },
+            { label: 'PIN correct?', type: 'decision' }, { label: 'Protection paused', type: 'screen' }, { label: 'Enable protection', type: 'action' }, { label: 'Protected again', type: 'start' },
+          ]},
+        ],
+      },
+      {
+        id: 'wireframes', label: 'Lo-fi wireframes',
+        title: 'Lo-fi: the states that matter.',
+        blocks: [
+          { t: 'p', html: 'Greyscale wireframes of every state — the unprotected feed, the parent popup in each mode, and the image as it moves from blurred to revealed or blocked.' },
+          { t: 'gal', cols: 4, items: [
+            { src: A('ss-wf-feed.png'), title: 'Feed — unprotected' }, { src: A('ss-wf-pin.png'), title: 'Set parent PIN' }, { src: A('ss-wf-dash.png'), title: 'You are protected' }, { src: A('ss-wf-unlock.png'), title: 'Parent PIN required' },
+            { src: A('ss-wf-paused.png'), title: 'Protection paused' }, { src: A('ss-wf-scan.png'), title: 'Scanning (blurred)' }, { src: A('ss-wf-safe.png'), title: 'Safe — revealed' }, { src: A('ss-wf-blocked.png'), title: 'Unsafe — blocked' },
+          ]},
+          { t: 'h3', text: 'Wireframe user flow' },
+          { t: 'p', html: 'Orange boxes mark what the parent clicks; from the scanning state the flow branches to “safe” or “blocked”.' },
+          { t: 'fig', src: A('ss-flow-wireframe.png'), title: 'Wireframe user flow', cap: 'feed → set PIN → protected → PIN to pause → paused → scanning → revealed or blocked' },
         ],
       },
       {
         id: 'design', label: 'UX/UI design',
         title: 'A calm, trustworthy shield for families.',
         blocks: [
-          { t: 'p', html: 'The popup is the parent’s control centre, so I designed it to communicate <strong>one state at a glance</strong>: “You are Protected”. A shield icon, a single primary action and four counters keep it understandable for non-technical parents.' },
-          { t: 'h3', text: 'Palette (sampled from the designs)' },
+          { t: 'p', html: 'The popup is the parent’s control centre, so it communicates <strong>one state at a glance</strong>: indigo and a shield for “protected”, coral and a warning for “paused”. The page side is designed for children: a soft blur instead of a shocking image, and a calm explanation instead of an error.' },
           { t: 'swatches', items: [
-            { hex: '#4B4CE7', fg: '#fff', title: 'Indigo', text: 'Trust and calm — the protection card' },
-            { hex: '#F8FAFC', fg: '#1e1e2e', label: 'Soft white', title: 'Soft white', text: 'Clean background for stats' },
-            { hex: '#FF6B5E', fg: '#fff', title: 'Alert coral', text: 'Reserved for blocked content only' },
+            { hex: '#4B4CE7', fg: '#fff', title: 'Indigo', text: 'Trust and calm — protection is on' },
+            { hex: '#F8FAFC', fg: '#1e1e2e', label: 'Soft white', title: 'Soft white', text: 'Clean background for counters' },
+            { hex: '#FF6B5E', fg: '#fff', title: 'Alert coral', text: 'Paused state and blocked content only' },
           ]},
           { t: 'cards', cols: 3, items: [
-            { ic: 'shield', title: 'Status first', text: '“Protection active” badge and a big “You are Protected” headline.' },
-            { ic: 'lock', title: 'Parent PIN flow', text: 'Set a 4+ digit PIN on install; “PIN required to pause” prevents children from switching it off.' },
-            { ic: 'chart', title: 'Transparent counters', text: 'Images scanned, Blocked, Videos blocked and Total scanned.' },
+            { ic: 'shield', title: 'Status first', text: 'A big “You are Protected” or “Protection Paused” headline with one primary action.' },
+            { ic: 'lock', title: 'Friction for adults only', text: 'A PIN to pause, and a clear warning while paused — children browse normally.' },
+            { ic: 'eye', title: 'Explain, don’t shock', text: 'Blocked images are replaced with a short reason a child can understand.' },
           ]},
         ],
       },
       {
-        id: 'screens', label: 'Key screens',
-        title: 'From install to a blocked image.',
+        id: 'hifi', label: 'Hi-fi screen flow',
+        title: 'The final extension, click by click.',
         blocks: [
-          { t: 'gal', items: [
-            { src: A('ss-install.jpg'), title: 'Install', cap: 'loaded as an unpacked Chrome extension' },
-            { src: A('ss-pin.jpg'), title: 'Parent PIN setup', cap: 'create and confirm a 4+ digit PIN' },
-            { src: A('ss-popup.jpg'), title: 'Protection dashboard', cap: 'status, pause button and live counters' },
-            { src: A('ss-unlock.jpg'), title: 'Parent PIN required', cap: 'unlock needed to pause protection' },
-            { src: A('ss-feed.jpg'), title: 'Demo feed', cap: 'a test social feed used for the live demo' },
-            { src: A('ss-blocked.jpg'), title: 'Blocked overlay', cap: 'reason shown in plain language' },
+          { t: 'fig', src: A('ss-flow-hifi.png'), title: 'Hi-fi user flow', cap: 'extension icon → Set PIN & Continue → Pause protection → Unlock → Enable protection → scanning → revealed or blocked' },
+          { t: 'screenflow', title: 'Parent popup', items: [
+            { src: A('ss-pin.jpg'), title: 'Set parent PIN' }, { src: A('ss-popup.jpg'), title: 'You are protected' }, { src: A('ss-unlock.jpg'), title: 'PIN required' }, { src: A('ss-paused.jpg'), title: 'Protection paused' },
+          ]},
+          { t: 'screenflow', title: 'What the child sees', items: [
+            { src: A('ss-feed.jpg'), title: 'Before: violent image' }, { src: A('ss-blur.jpg'), title: 'Blurred while scanning' }, { src: A('ss-safe.jpg'), title: 'Safe image revealed' },
+            { src: A('ss-blocked.jpg'), title: 'Image blocked' }, { src: A('ss-blockedvid.jpg'), title: 'Video blocked' },
           ]},
         ],
       },
       {
         id: 'eng', label: 'Engineering',
-        title: 'Three parts working together.',
+        title: 'Built in a hackathon, for the Google DeepMind Hackathon.',
         blocks: [
-          { t: 'table', head: ['Part', 'Responsibility'], rows: [
-            ['Content script', 'Runs on the page: finds images, blurs them, shows the “Scanning…” badge and swaps in the BLOCKED card or reveals the image.'],
-            ['Service worker', 'Background logic: sends each image to the AI vision model and returns a verdict and a short reason.'],
-            ['Popup UI', 'Parent dashboard: protection status, PIN-protected pause, and scan/block counters.'],
+          { t: 'p', html: 'SafeSurf was designed and built for the <strong>Google DeepMind Hackathon</strong> event, where I presented it live. The goal was to prove that a multimodal AI model can protect children at the level of a single image, fast enough to feel instant.' },
+          { t: 'ch', labels: ['The problem', 'The solution'], items: [
+            { a: 'Children see harmful images by accident', ad: 'Violent and explicit pictures appear on ordinary pages, and site-level blocking can’t catch them.', b: 'Real-time, image-level AI filtering', bd: 'Every image (and video) is blurred, checked by a vision model, then revealed or blocked with a reason — protected by a parent PIN.' },
           ]},
-          { t: 'p', html: 'Version control and collaboration were managed with <strong>Git &amp; GitHub</strong>, and a dedicated demo page (Nature Lover, Travel Guide, News Alert posts) made the behaviour easy to show live.' },
+          { t: 'table', head: ['Part', 'Responsibility'], rows: [
+            ['Content script', 'Runs on the page: finds images and videos, blurs them, shows the “Scanning…” badge, then reveals them or swaps in the BLOCKED card.'],
+            ['Service worker', 'Background logic: sends each image to the multimodal AI vision model and returns a verdict and a short reason.'],
+            ['Popup UI', 'Parent dashboard: PIN setup, protection status, PIN-protected pause and resume, scan and block counters.'],
+          ]},
+          { t: 'p', html: 'Version control and collaboration were managed with <strong>Git &amp; GitHub</strong>, and a dedicated demo page (Nature Lover, Travel Guide, News Alert posts) made the behaviour easy to show live to the judges.' },
           { t: 'chips', items: ['Chrome Extension', 'JavaScript', 'Service Worker', 'Multimodal AI', 'Git', 'GitHub'] },
         ],
       },
@@ -518,15 +640,15 @@ export const projects = [
         title: 'Presented at the Google DeepMind Hackathon.',
         blocks: [
           { t: 'out', items: [
-            { b: 'Real time', s: 'Images checked as the page loads' },
+            { b: 'Real time', s: 'Images and videos checked as the page loads' },
             { b: 'Image-level', s: 'Blocks the picture, not the whole site' },
             { b: 'Parent PIN', s: 'Only adults can pause protection' },
           ]},
           { t: 'h3', text: 'Next steps' },
           { t: 'cards', cols: 3, items: [
-            { title: 'Video frames', text: 'Extend scanning to video, building on the “Videos blocked” counter.' },
             { title: 'Per-child profiles', text: 'Different sensitivity levels by age.' },
             { title: 'Privacy', text: 'Explore on-device models so images never leave the browser.' },
+            { title: 'Usability testing', text: 'Test the popup with parents and the blocked state with children.' },
           ]},
         ],
       },
