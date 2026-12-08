@@ -9,14 +9,14 @@ export const projects = [
     id: 'racetimer',
     title: 'RaceTimer Scoreboard',
     card: 'Real-time sports timing & broadcast desktop app',
-    summary: 'Connected to FinishLynx photo-finish over UDP: results stream live to up to five screens. Designed and built for Racetimer Morocco, deployed at the 9th Rabat International Marathon.',
+    summary: 'Athletes captured by the FinishLynx photo-finish camera stream over UDP to up to five live screens. Designed and built for Racetimer Morocco, deployed at the 9th Rabat International Marathon.',
     tag: 'Desktop · UX/UI · Full-stack',
     cats: ['full', 'ux'],
     featured: true,
     thumb: { img: A('rt-text.jpg') },
     kicker: 'Case study · Internship · Racetimer Morocco',
     h1: ['RaceTimer Scoreboard — FinishLynx results on screen ', 'in real time'],
-    lead: 'Design and development of an interactive desktop application <strong>connected to FinishLynx</strong>, the photo-finish timing system: it receives results over UDP and pushes startlists, running clocks and results to multiple screens for organisers, officials and spectators — deployed live at the 9th Rabat International Marathon.',
+    lead: 'Design and development of an interactive desktop application <strong>connected to FinishLynx</strong>: athletes captured by the FinishLynx photo-finish camera are received over UDP, and the app pushes startlists, running clocks and results to up to five screens for organisers, officials and spectators — deployed live at the 9th Rabat International Marathon.',
     meta: [
       ['Role', 'UX/UI Designer & Software Engineer (intern) · Apr — Jun 2026'],
       ['Integration', 'FinishLynx photo-finish → UDP → app → screens'],
@@ -53,21 +53,71 @@ export const projects = [
         ],
       },
       {
-        id: 'ops', label: 'FinishLynx integration',
-        title: 'Connected to FinishLynx, from the finish line to the big screen.',
+        id: 'challenge', label: 'Challenge & solution',
+        title: 'From raw timing data to a show for the crowd.',
         blocks: [
-          { t: 'p', html: '<strong>FinishLynx</strong> is the photo-finish system used to time athletics events. RaceTimer is connected to it directly: as soon as FinishLynx captures a result, it is sent to the app over the network (UDP), parsed, validated and shown on every screen within moments — with no manual re-typing.' },
-          { t: 'p', html: 'I mapped the end-to-end business flow before designing anything. Every screen in the app exists to serve one step of it.' },
-          { t: 'flow', items: [
-            { title: 'FinishLynx', text: 'Captures the results at the line' },
-            { title: 'UDP transfer', text: 'Data is sent as UDP datagrams' },
-            { title: 'RaceTimer app', text: 'Parses & processes the information' },
-            { title: 'Screens', text: 'Display results to every audience' },
+          { t: 'ch', items: [
+            { a: 'Fast data, rigid displays', ad: 'FinishLynx produces results in moments, but existing boards look dated and every layout change needs technical work.', b: 'A visual template editor', bd: 'Operators design clocks, startlists and records on a canvas — text, shapes, images, grid and snapping — and save them as reusable templates.' },
+            { a: 'Operators work under pressure', ad: 'On race day there is no time for complex menus: one wrong click and the crowd sees the wrong screen.', b: 'A 3-step routine and one-click LIVE', bd: 'Connect once in Settings, load a template, press LIVE. Auto-sync pushes every change instantly, and CLEAR empties a screen.' },
+            { a: 'Many audiences, many screens', ad: 'Officials, athletes and spectators need different information at the same moment.', b: 'Five independent outputs', bd: 'Each of the five screens shows its own content, and any browser on the network can open a screen by its address.' },
           ]},
-          { t: 'p', html: 'The app was tested in a lab with a large-format screen simulating real event conditions. <strong>Goal: smooth, instant display of sports results.</strong>' },
+        ],
+      },
+      {
+        id: 'ops', label: 'FinishLynx integration',
+        title: 'From the photo-finish camera to the big screen.',
+        blocks: [
+          { t: 'p', html: 'At the finish line, the <strong>FinishLynx photo-finish camera</strong> captures every athlete as they cross. The <strong>FinishLynx software</strong> turns those images into official data — athletes, lanes, bib numbers, affiliations and times — and RaceTimer receives it directly over the network (UDP). It is parsed, validated and shown on every screen within moments, with no manual re-typing.' },
+          { t: 'flow', items: [
+            { title: 'Photo-finish camera', text: 'Captures each athlete crossing the line' },
+            { title: 'FinishLynx software', text: 'Reads athletes, lanes, bibs and times' },
+            { title: 'UDP transfer', text: 'Results sent as UDP datagrams' },
+            { title: 'RaceTimer app', text: 'Parses, validates and lays out the data' },
+            { title: 'Screens', text: 'Clock, startlist and results for every audience' },
+          ]},
+          { t: 'p', html: 'In the startlist editor, each text layer is bound to a FinishLynx field (lane, bib number, name, affiliation…), so the athletes received from FinishLynx fill the template automatically. The app was tested in a lab with a large-format screen simulating real event conditions.' },
           { t: 'gal', items: [
             { src: A('rt-live-40.jpg'), title: 'Running clock', cap: 'streamed live to a display screen' },
-            { src: A('rt-live-85.jpg'), title: 'Live startlist', cap: 'bib, athlete name and affiliation' },
+            { src: A('rt-live-85.jpg'), title: 'Live startlist', cap: 'athletes received from FinishLynx: lane, name, affiliation' },
+          ]},
+        ],
+      },
+      {
+        id: 'sitemap', label: 'Site map',
+        title: 'Design on the left, configuration below.',
+        blocks: [
+          { t: 'p', html: 'The sidebar splits the app into two groups: <strong>Design</strong> — one editor per type of screen — and <strong>Configuration</strong> — templates, outputs and the FinishLynx connection. Every editor shares the same canvas, toolbar and properties panel, so learning one means knowing them all.' },
+          { t: 'sitemap', root: 'RaceTimer Scoreboard', children: [
+            { label: 'Startlist', accent: true, children: ['Canvas editor', 'FinishLynx field link', 'Logo / flag images', 'Send to screen'] },
+            { label: 'Clock', accent: true, children: ['Running clock', 'Event title', 'LIVE / CLEAR', 'Auto-sync to live'] },
+            { label: 'False Start', children: ['False start alert', 'Send to screen'] },
+            { label: 'Records', children: ['Records board', 'Send to screen'] },
+            { label: 'Template', children: ['My Saved Designs', 'Filter by type', 'Load into editor', 'Delete'] },
+            { label: 'Outputs', children: ['Screens 1–5', 'Live preview', 'Empty / active state'] },
+            { label: 'Settings', children: ['Network configuration', 'Test connection', 'FinishLynx data source (UDP)', 'Apply & Connect'] },
+            { label: 'Display screens', children: ['Browser — /screen1…5', 'Full-screen output', 'Updates in real time'] },
+          ]},
+        ],
+      },
+      {
+        id: 'userflow', label: 'User flows',
+        title: 'Four journeys, from setup to the finish line.',
+        blocks: [
+          { t: 'userflow', title: 'Flow 1 — Connect to FinishLynx', legend: true, steps: [
+            { label: 'Launch app', type: 'start' }, { label: 'Settings', type: 'screen' }, { label: 'Enter IP & port', type: 'action' },
+            { label: 'Apply & Connect', type: 'action' }, { label: 'Connected?', type: 'decision' }, { label: 'Ready for race day', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 2 — Put the running clock on screen', steps: [
+            { label: 'Template', type: 'start' }, { label: 'My Saved Designs', type: 'screen' }, { label: 'Load into Clock editor', type: 'action' },
+            { label: 'Clock editor', type: 'screen' }, { label: 'Which screen?', type: 'decision' }, { label: 'Press LIVE', type: 'action' }, { label: 'Clock on big screen', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 3 — Build a startlist from FinishLynx data', steps: [
+            { label: 'Load startlist template', type: 'start' }, { label: 'Startlist editor', type: 'screen' }, { label: 'Link layers to FinishLynx fields', type: 'action' },
+            { label: 'Athletes fill in', type: 'screen' }, { label: 'Press LIVE', type: 'action' }, { label: 'Startlist on big screen', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 4 — Race day, automatically', steps: [
+            { label: 'Athlete crosses the line', type: 'start' }, { label: 'Photo-finish camera', type: 'screen' }, { label: 'FinishLynx software', type: 'screen' },
+            { label: 'UDP → RaceTimer', type: 'action' }, { label: 'Valid data?', type: 'decision' }, { label: 'Screens update', type: 'start' },
           ]},
         ],
       },
@@ -123,6 +173,35 @@ export const projects = [
           { t: 'gal', items: [
             { src: A('rt-live-70.jpg'), title: 'Startlist editor', cap: 'FinishLynx fields bound to text layers' },
             { src: A('rt-live-8.jpg'), title: 'Network configuration', cap: 'IPv4 binding, port, test connection' },
+          ]},
+        ],
+      },
+      {
+        id: 'wireframes', label: 'Wireframes',
+        title: 'Every screen of the operator journey, in greyscale.',
+        blocks: [
+          { t: 'p', html: 'Alongside the Figma wireframes above, these greyscale wireframes cover every screen of the operator journey — from connecting to FinishLynx to the full-screen displays — so the flow could be checked end to end before colour.' },
+          { t: 'gal', cols: 3, items: [
+            { src: A('rt-wfs-settings.png'), title: 'Settings — network' }, { src: A('rt-wfs-connected.png'), title: 'Connected (UDP)' }, { src: A('rt-wfs-templates.png'), title: 'My Saved Designs' },
+            { src: A('rt-wfs-clock.png'), title: 'Clock editor' }, { src: A('rt-wfs-outputs.png'), title: 'Outputs' }, { src: A('rt-wfs-bigclock.png'), title: 'Big screen — clock' },
+            { src: A('rt-wfs-startlist.png'), title: 'Startlist editor' }, { src: A('rt-wfs-startlive.png'), title: 'Startlist live' }, { src: A('rt-wfs-bigstart.png'), title: 'Big screen — startlist' },
+          ]},
+          { t: 'h3', text: 'Wireframe user flow' },
+          { t: 'p', html: 'Orange boxes mark the element the operator clicks; arrows show where it leads.' },
+          { t: 'fig', src: A('rt-flow-wireframe.png'), title: 'Wireframe user flow', cap: 'settings → connected → saved designs → clock editor → outputs → big screen; and saved designs → startlist editor → big screen' },
+        ],
+      },
+      {
+        id: 'hifi', label: 'Hi-fi screen flow',
+        title: 'The final app, click by click.',
+        blocks: [
+          { t: 'fig', src: A('rt-flow-hifi.png'), title: 'Hi-fi user flow', cap: 'Apply & Connect → Template → Load into Clock editor → LIVE → Outputs → big screen; Load into Startlist editor → FinishLynx link → big screen' },
+          { t: 'screenflow', title: 'Clock journey', items: [
+            { src: A('rt-live-8.jpg'), title: 'Network settings' }, { src: A('rt-template.jpg'), title: 'My Saved Designs' }, { src: A('rt-text.jpg'), title: 'Design editor' },
+            { src: A('rt-outputs.jpg'), title: 'Outputs' }, { src: A('rt-live-40.jpg'), title: 'Clock on screen' },
+          ]},
+          { t: 'screenflow', title: 'Startlist journey', items: [
+            { src: A('rt-live-70.jpg'), title: 'Startlist editor' }, { src: A('rt-shape.jpg'), title: 'Shapes & layout' }, { src: A('rt-live-85.jpg'), title: 'Startlist on screen' },
           ]},
         ],
       },
