@@ -96,6 +96,59 @@ function Block({ b, onZoom }) {
         </div>
       );
     case 'out': return <div className="out">{b.items.map((o, i) => <div key={i}><b>{o.b}</b><span>{o.s}</span></div>)}</div>;
+    case 'sitemap':
+      return (
+        <div className="sitemap">
+          <div className="sm-root">{b.root}</div>
+          <div className="sm-branches">
+            {b.children.map((c) => (
+              <div className="sm-col" key={c.label}>
+                <div className={'sm-node' + (c.accent ? ' acc' : '')}>{c.label}</div>
+                {c.children && (
+                  <ul>{c.children.map((x) => <li key={x}>{x}</li>)}</ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    case 'userflow':
+      return (
+        <div className="uflow">
+          {b.title && <div className="uf-title">{b.title}</div>}
+          <div className="uf-steps">
+            {b.steps.map((st, i) => (
+              <div className="uf-item" key={i}>
+                <div className={'uf-step ' + (st.type || 'screen')}>{st.label}</div>
+                {i < b.steps.length - 1 && <span className="uf-arrow">→</span>}
+              </div>
+            ))}
+          </div>
+          {b.legend && (
+            <div className="uf-legend">
+              <span><i className="start" />Start / end</span><span><i className="screen" />Screen</span>
+              <span><i className="action" />Action</span><span><i className="decision" />Decision</span>
+            </div>
+          )}
+        </div>
+      );
+    case 'screenflow':
+      return (
+        <div className="sflow">
+          {b.title && <div className="uf-title">{b.title}</div>}
+          <div className="sf-track">
+            {b.items.map((it, i) => (
+              <div className="sf-item" key={i}>
+                <figure className="sf-card" onClick={() => onZoom(it.src)}>
+                  <img src={it.src} alt={it.title} loading="lazy" />
+                  <figcaption><em>{String(i + 1).padStart(2, '0')}</em>{it.title}</figcaption>
+                </figure>
+                {i < b.items.length - 1 && <span className="sf-arrow">→</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      );
     case 'chips': return <div className="chips">{b.items.map((c) => <span key={c}>{c}</span>)}</div>;
     default: return null;
   }
@@ -124,7 +177,7 @@ export default function CaseStudy({ p, go, onZoom }) {
           <button className="back" onClick={() => go('works')}><Icon name="back" />Back to works</button>
           <span className="kicker">{p.kicker}</span>
           <h1>{p.h1.map((part, i) => (i % 2 ? <span className="ac" key={i}>{part}</span> : part))}</h1>
-          <p className="lead">{p.lead}</p>
+          <p className="lead" dangerouslySetInnerHTML={{ __html: p.lead }} />
           <div className="meta">{p.meta.map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
           <div className="cover">
             {p.cover.video

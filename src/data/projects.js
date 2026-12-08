@@ -9,17 +9,17 @@ export const projects = [
     id: 'racetimer',
     title: 'RaceTimer Scoreboard',
     card: 'Real-time sports timing & broadcast desktop app',
-    summary: 'Researched, designed and engineered for Racetimer Morocco. Deployed live at the 9th Rabat International Marathon.',
+    summary: 'Connected to FinishLynx photo-finish over UDP: results stream live to up to five screens. Designed and built for Racetimer Morocco, deployed at the 9th Rabat International Marathon.',
     tag: 'Desktop · UX/UI · Full-stack',
     cats: ['full', 'ux'],
     featured: true,
     thumb: { img: A('rt-text.jpg') },
     kicker: 'Case study · Internship · Racetimer Morocco',
-    h1: ['RaceTimer Scoreboard — broadcasting sports results ', 'in real time'],
-    lead: 'Design and development of an interactive desktop application that pushes startlists, running clocks and results to multiple screens for organisers, officials and spectators — deployed live at the 9th Rabat International Marathon.',
+    h1: ['RaceTimer Scoreboard — FinishLynx results on screen ', 'in real time'],
+    lead: 'Design and development of an interactive desktop application <strong>connected to FinishLynx</strong>, the photo-finish timing system: it receives results over UDP and pushes startlists, running clocks and results to multiple screens for organisers, officials and spectators — deployed live at the 9th Rabat International Marathon.',
     meta: [
-      ['Role', 'UX/UI Designer & Software Engineer (intern)'],
-      ['Timeline', 'Apr — Jun 2026'],
+      ['Role', 'UX/UI Designer & Software Engineer (intern) · Apr — Jun 2026'],
+      ['Integration', 'FinishLynx photo-finish → UDP → app → screens'],
       ['Stack', 'Electron · Vue.js + Vite · Node.js · UDP · SSE'],
       ['Outcome', 'Live at the 9th Rabat International Marathon'],
     ],
@@ -53,9 +53,10 @@ export const projects = [
         ],
       },
       {
-        id: 'ops', label: 'Operational context',
-        title: 'From the finish line to the big screen.',
+        id: 'ops', label: 'FinishLynx integration',
+        title: 'Connected to FinishLynx, from the finish line to the big screen.',
         blocks: [
+          { t: 'p', html: '<strong>FinishLynx</strong> is the photo-finish system used to time athletics events. RaceTimer is connected to it directly: as soon as FinishLynx captures a result, it is sent to the app over the network (UDP), parsed, validated and shown on every screen within moments — with no manual re-typing.' },
           { t: 'p', html: 'I mapped the end-to-end business flow before designing anything. Every screen in the app exists to serve one step of it.' },
           { t: 'flow', items: [
             { title: 'FinishLynx', text: 'Captures the results at the line' },
@@ -560,38 +561,39 @@ export const projects = [
   {
     id: 'notaflow',
     title: 'NotaFlow',
-    card: 'Music platform with live chat & AI',
-    summary: 'A dark, immersive music platform with live sessions and chat, AI mixes and smart search. Designed in Figma.',
+    card: 'Social music platform with live chat & AI',
+    summary: 'A music platform where fans join artists’ live sessions, chat with the singer or friends, and get AI suggestions for who to listen to and who is live now.',
     tag: 'UX/UI design',
     cats: ['ux'],
     thumb: { video: A('notaflow.mp4'), poster: A('notaflow.jpg') },
     kicker: 'Case study · UX/UI design · Figma',
-    h1: ['NotaFlow — ', 'music without limits'],
-    lead: 'A music platform to discover, stream and share your favourite music — with live sessions and direct chat, an AI DJ and smart search. I designed the experience end to end in Figma.',
+    h1: ['NotaFlow — ', 'music without limits', ', live and together'],
+    lead: 'A music platform to discover, stream and share music — and to meet the artists. Fans join live sessions, chat with the singer or with friends, and NOTA AI suggests who is live now, the top singers, and the artists they listen to most.',
     meta: [
       ['Role', 'UX/UI Designer'],
       ['Tool', 'Figma (interactive prototype)'],
       ['Platform', 'Web application'],
-      ['Scope', 'Landing · Auth · Library · Artist · Live & chat · Profile'],
+      ['Key features', 'Live sessions · chat · NOTA AI suggestions'],
     ],
     cover: { video: A('notaflow-demo.mp4'), poster: A('nf-landing.jpg') },
     chapters: [
       {
         id: 'overview', label: 'Overview',
-        title: 'Discover, stream and share.',
+        title: 'Discover, stream, share — and meet the artist.',
         blocks: [
-          { t: 'p', html: 'NotaFlow is designed for people who don’t just listen to music — they want to <strong>follow artists, join live sessions and talk with other fans</strong>. The interface had to feel like a night-time concert: dark, focused and full of colour from the artwork.' },
+          { t: 'p', html: 'NotaFlow is designed for people who don’t just listen to music: they want to <strong>follow artists, join live sessions and talk with other fans</strong>. The interface had to feel like a night-time concert — dark, focused and full of colour from the artwork.' },
           { t: 'fig', src: A('nf-landing.jpg'), title: 'Landing', cap: '“Music Without Limits” — hero with a single Discover action' },
         ],
       },
       {
-        id: 'purpose', label: 'Research & purpose',
+        id: 'challenge', label: 'Challenge & solution',
         title: 'Listening is passive. Fandom is social.',
         blocks: [
-          { t: 'ch', labels: ['The gap', 'The idea'], items: [
-            { a: 'Streaming apps are one-way', ad: 'Most platforms play music but leave fans alone, with conversation happening somewhere else.', b: 'Bring the fans in', bd: 'Live sessions with a direct chat beside the video, plus subscribe, join and share actions.' },
+          { t: 'ch', items: [
+            { a: 'Streaming apps are one-way', ad: 'Most platforms play music but leave fans alone. Talking with the artist or friends happens in other apps, and live moments are easy to miss.', b: 'Live sessions with chat, inside the player', bd: 'Fans watch a singer live and chat in the same screen — with the singer or with friends — and can subscribe, join or share in one tap.' },
+            { a: 'Discovery feels generic', ad: 'Charts show the same songs to everyone, and it’s hard to know which of your favourite artists is live right now.', b: 'NOTA AI personal suggestions', bd: 'A dedicated AI section suggests live singers to join now, the top singers, and the artists you listen to most.' },
           ]},
-          { t: 'h3', text: 'Four feature pillars' },
+          { t: 'h3', text: 'Feature pillars' },
           { t: 'cards', cols: 4, items: [
             { ic: 'IA', title: 'AI mix of the day', text: 'A daily mix generated from your taste.' },
             { ic: 'DJ', title: 'Live AI DJ', text: 'Smooth transitions and live commentary.' },
@@ -602,52 +604,97 @@ export const projects = [
         ],
       },
       {
-        id: 'design', label: 'Visual design',
+        id: 'sitemap', label: 'Site map',
+        title: 'Two spaces: discover, then belong.',
+        blocks: [
+          { t: 'p', html: 'The public landing page sells the experience; once signed in, a persistent sidebar gives one-click access to every part of the app. <strong>Live</strong> and <strong>NOTA AI</strong> sit at the same level as the library, because they are the product’s difference.' },
+          { t: 'sitemap', root: 'NotaFlow', children: [
+            { label: 'Landing', children: ['Hero — Discover Now', 'The Hottest Songs', 'Features', 'Trending Artists', 'Footer'] },
+            { label: 'Account', children: ['Log in', 'Social log in', 'Sign up', 'Find your account'] },
+            { label: 'Home', children: ['Recommendations', 'Artist pages', 'Search'] },
+            { label: 'Library', children: ['Songs — popular', 'Albums', 'Tendance'] },
+            { label: 'Live', accent: true, children: ['Live stream', 'Chat with singer', 'Chat with friends', 'Subscribe · Join · Share'] },
+            { label: 'NOTA AI', accent: true, children: ['Live singers now', 'Top singers', 'Your most-listened', 'Start a chat'] },
+            { label: 'Profile', children: ['Personal details', 'Language & time zone', 'Email addresses'] },
+          ]},
+        ],
+      },
+      {
+        id: 'userflow', label: 'User flows',
+        title: 'The journeys that matter.',
+        blocks: [
+          { t: 'userflow', title: 'Flow 1 — First visit to first song', legend: true, steps: [
+            { label: 'Landing', type: 'start' }, { label: 'Discover Now', type: 'action' }, { label: 'Has an account?', type: 'decision' },
+            { label: 'Log in / Sign up', type: 'screen' }, { label: 'Home', type: 'screen' }, { label: 'Play a song', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 2 — Join a live and chat', steps: [
+            { label: 'Home', type: 'start' }, { label: 'Live', type: 'screen' }, { label: 'Pick a live artist', type: 'action' },
+            { label: 'Live stream', type: 'screen' }, { label: 'Chat with singer or friends?', type: 'decision' }, { label: 'Send message', type: 'action' }, { label: 'Subscribe / Share', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 3 — AI suggestion to live session', steps: [
+            { label: 'Sidebar', type: 'start' }, { label: 'NOTA AI', type: 'screen' }, { label: 'Live now · Top · Most-listened', type: 'decision' },
+            { label: 'Open suggestion', type: 'action' }, { label: 'Live stream + chat', type: 'screen' }, { label: 'Enjoy together', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 4 — Recover an account', steps: [
+            { label: 'Log in', type: 'start' }, { label: 'Forgot password', type: 'action' }, { label: 'Find your account', type: 'screen' },
+            { label: 'Email or phone', type: 'action' }, { label: 'Back to log in', type: 'start' },
+          ]},
+        ],
+      },
+      {
+        id: 'ai', label: 'NOTA AI',
+        title: 'An AI section that knows who you want to hear.',
+        blocks: [
+          { t: 'p', html: '<strong>NOTA AI</strong> turns listening history into social moments. Instead of a static chart, it answers three questions every fan has — and lets you act on the answer straight away.' },
+          { t: 'cards', cols: 2, items: [
+            { ic: 'live', title: 'Live singers now', text: 'Suggests artists who are streaming live at this moment, so you never miss a session.' },
+            { ic: 'chart', title: 'Top singers', text: 'The most popular artists on NotaFlow right now.' },
+            { ic: 'head', title: 'Your most-listened', text: 'The singers you play most, ranked from your own listening.' },
+            { ic: 'chat', title: 'Chat live — with the singer or friends', text: 'From any suggestion, jump into the live session and talk with the artist or your friends.' },
+          ]},
+          { t: 'fig', src: A('nf-live.jpg'), title: 'Live & chat', cap: 'video stream with the chat panel, subscribe, join, like and share' },
+        ],
+      },
+      {
+        id: 'hifi', label: 'Hi-fi screen flow',
+        title: 'The final screens, in the order users meet them.',
+        blocks: [
+          { t: 'screenflow', title: 'Onboarding & account', items: [
+            { src: A('nf-landing.jpg'), title: 'Landing' }, { src: A('nf-hottest.jpg'), title: 'The Hottest Songs' }, { src: A('nf-features.jpg'), title: 'Features' },
+            { src: A('nf-login.jpg'), title: 'Log in' }, { src: A('nf-signup.jpg'), title: 'Sign up' }, { src: A('nf-find.jpg'), title: 'Find your account' },
+          ]},
+          { t: 'screenflow', title: 'Listening & live', items: [
+            { src: A('nf-artist.jpg'), title: 'Artist page' }, { src: A('nf-albums.jpg'), title: 'Albums & songs' }, { src: A('nf-trend.jpg'), title: 'Tendance' },
+            { src: A('nf-live.jpg'), title: 'Live + chat' }, { src: A('nf-profile.jpg'), title: 'Profile' },
+          ]},
+        ],
+      },
+      {
+        id: 'design', label: 'Final design',
         title: 'A dark stage where artwork is the light.',
         blocks: [
           { t: 'p', html: 'Near-black surfaces let album covers and artist photos provide the colour, with magenta glows for emphasis. A thin, futuristic display face is used for section titles (“The Hottest Songs”, “Trending Artists”) against a simple sans-serif for UI text.' },
-          { t: 'h3', text: 'Palette (sampled from the designs)' },
           { t: 'swatches', items: [
             { hex: '#0D0C11', fg: '#fff', title: 'Night black', text: 'Background and surfaces' },
             { hex: '#D1356A', fg: '#fff', title: 'Magenta glow', text: 'Highlights and calls to action' },
             { hex: '#EDEDED', fg: '#0D0C11', title: 'Soft white', text: 'Text and icons' },
           ]},
-          { t: 'h3', text: 'Information architecture' },
-          { t: 'kanban', items: ['Home', 'Songs', 'Album', 'Tendance', 'Live', 'NOTA AI', 'Log out'] },
-          { t: 'p', html: 'A persistent left sidebar keeps every section one click away, while the top bar holds search and the user profile.' },
-        ],
-      },
-      {
-        id: 'screens', label: 'Key screens',
-        title: 'From sign-in to a live session.',
-        blocks: [
           { t: 'gal', items: [
             { src: A('nf-hottest.jpg'), title: 'The Hottest Songs', cap: 'featured tracks with play controls' },
-            { src: A('nf-albums.jpg'), title: 'Albums & popular songs', cap: 'library with sidebar navigation' },
             { src: A('nf-artist.jpg'), title: 'Artist page', cap: 'portrait, bio and albums' },
-            { src: A('nf-trend.jpg'), title: 'Tendance', cap: 'trending tracks' },
-            { src: A('nf-live.jpg'), title: 'Live & direct chat', cap: 'video stream with fan chat, subscribe, join, share' },
-            { src: A('nf-profile.jpg'), title: 'Profile', cap: 'personal details, language and time zone' },
-            { src: A('nf-login.jpg'), title: 'Login', cap: 'email or social sign-in' },
-            { src: A('nf-signup.jpg'), title: 'Sign up', cap: 'two-column registration form' },
+            { src: A('nf-albums.jpg'), title: 'Albums & popular songs', cap: 'library with sidebar navigation' },
+            { src: A('nf-live.jpg'), title: 'Live & direct chat', cap: 'fans talk while they watch' },
           ]},
-          { t: 'fig', src: A('nf-find.jpg'), title: 'Find your account', cap: 'account recovery by email or phone' },
-        ],
-      },
-      {
-        id: 'outcome', label: 'Outcome',
-        title: 'A social music experience, prototyped.',
-        blocks: [
           { t: 'out', items: [
-            { b: 'Live + chat', s: 'Fans talk while they watch' },
-            { b: '4 AI features', s: 'Mix, DJ, trends, smart search' },
+            { b: 'Live + chat', s: 'With the singer or with friends' },
+            { b: 'NOTA AI', s: 'Live now · top singers · most-listened' },
             { b: '12+ screens', s: 'Designed and prototyped in Figma' },
           ]},
-          { t: 'p', html: 'NotaFlow pushed me to design for emotion as much as usability: the dark UI, the glow and the artwork all serve the feeling of being at a show.' },
         ],
       },
     ],
   },
+
   /* ============================ GST-CS (graphic design) ============================ */
   {
     id: 'gst',
