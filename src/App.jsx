@@ -343,7 +343,7 @@ export default function App() {
       </footer>
 
       <button className={'up' + (scrolled ? ' show' : '')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top"><Icon name="up" /></button>
-      <div className={'lb' + (zoom ? ' on' : '')} onClick={() => setZoom(null)}>{zoom && <img src={zoom} alt="" />}</div>
+      <div className={'lb' + (zoom ? ' on' : '')} onClick={() => setZoom(null)}>{zoom && <img src={zoom} alt="" onLoad={(e) => e.currentTarget.classList.toggle('tall', e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.6)} />}</div>
     </>
   );
 }

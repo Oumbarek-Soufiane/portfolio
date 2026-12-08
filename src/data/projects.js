@@ -369,8 +369,9 @@ export const projects = [
         title: 'Lo-fi wireframes, designed in Figma.',
         blocks: [
           { t: 'p', html: 'Before any colour or video, I designed the whole shopping journey as greyscale wireframes in <strong>Figma</strong>: two versions of the landing page (guest and signed-in), the catalog with its filters, the product page, authentication, a three-step checkout and the orders page.' },
-          { t: 'gal', items: [
-            { src: A('ff-fig-landing_guest.png'), title: 'Landing — guest' }, { src: A('ff-fig-landing_user.png'), title: 'Landing — signed in' },
+          { t: 'longpage', items: [
+            { src: A('ff-fig-landing_guest-full.png'), title: 'Landing — guest', cap: 'full page · hover to scroll, click to open' },
+            { src: A('ff-fig-landing_user-full.png'), title: 'Landing — signed in', cap: 'adds a personalised “Picked for you” row' },
           ]},
           { t: 'gal', cols: 4, items: [
             { src: A('ff-fig-catalog.png'), title: 'Catalog' }, { src: A('ff-fig-product_detail.png'), title: 'Product detail' },

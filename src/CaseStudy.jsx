@@ -64,6 +64,17 @@ function Block({ b, onZoom }) {
           {b.items.map((g, i) => <Fig key={i} {...g} onZoom={onZoom} />)}
         </div>
       );
+    case 'longpage':
+      return (
+        <div className="longpage">
+          {b.items.map((g, i) => (
+            <figure className="fig lp" key={i}>
+              <div className="lp-view" onClick={() => onZoom(g.src)}><img src={g.src} alt={g.title} loading="lazy" /></div>
+              <figcaption><b>{g.title}</b>{g.cap ? <> — {g.cap}</> : null}</figcaption>
+            </figure>
+          ))}
+        </div>
+      );
     case 'stage': return <div className="stage"><em>{b.n}</em>{b.text}</div>;
     case 'table':
       return (
