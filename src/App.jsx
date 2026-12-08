@@ -3,6 +3,7 @@ import emailjs from '@emailjs/browser';
 import { Icon } from './icons.jsx';
 import { projects, byId } from './data/projects.js';
 import CaseStudy from './CaseStudy.jsx';
+import Logo from './Logo.jsx';
 
 const NAV = [
   ['home', 'Home'], ['about', 'About'], ['skills', 'Skills'],
@@ -309,7 +310,7 @@ export default function App() {
     <>
       <header className={scrolled ? 'scrolled' : ''}>
         <nav className="wrap">
-          <a href="#home" className="logo">Soufiane</a>
+          <a href="#home" className="logo" aria-label="Soufiane — home"><Logo height={42} /></a>
           <ul className="links">
             {NAV.map(([k, l]) => <li key={k}><a href={'#' + k} className={activeNav === k ? 'active' : ''}>{l}</a></li>)}
           </ul>
@@ -335,7 +336,7 @@ export default function App() {
       <footer>
         <div className="wrap">
           <div className="ft">
-            <div><span className="logo">Soufiane</span></div>
+            <div><span className="logo"><Logo height={52} /></span></div>
             <ul>{NAV.slice(1).map(([k, l]) => <li key={k}><a href={'#' + k}>{l}</a></li>)}</ul>
           </div>
           <p className="copy">© 2026 Soufiane Oumbarek. All rights reserved.</p>

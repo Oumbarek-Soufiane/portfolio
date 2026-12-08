@@ -492,3 +492,12 @@ body{overflow-x:hidden}
 .lb.on{overflow:auto}
 .lb img.tall{max-height:none;width:min(820px,94vw);margin:20px 0;align-self:start}
 @media (max-width:640px){.longpage{grid-template-columns:1fr}.lp-view{height:420px}}
+
+/* ===== Brand: guiding-star wordmark ===== */
+.logo{display:inline-flex;align-items:center;color:var(--title);line-height:0}
+.brand{display:block;width:auto;overflow:visible}
+.brand-star{transform-box:fill-box;transform-origin:center;transition:transform .6s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover .brand-star{transform:rotate(90deg) scale(1.18)}
+.ft .logo{font-size:inherit}
+@media (prefers-reduced-motion:reduce){.brand-star{transition:none}}
+@media (max-width:640px){header .brand{height:36px}}
