@@ -284,7 +284,35 @@ function Contact() {
 const PAGES = { home: Home, about: About, skills: Skills, works: Works, qualification: Qualification, contact: Contact };
 
 /* ================================ APP ================================ */
+/* Deterrents against casual copying: no right-click, drag, select, save, print or view-source shortcuts.
+   Form fields keep working so visitors can still write to me. */
+function useCopyProtection() {
+  useEffect(() => {
+    const editable = (el) => el && el.closest && el.closest('input, textarea, [contenteditable="true"]');
+    const block = (e) => { if (!editable(e.target)) e.preventDefault(); };
+    const keys = (e) => {
+      const k = (e.key || '').toLowerCase();
+      const mod = e.ctrlKey || e.metaKey;
+      const devtools = k === 'f12' || (mod && e.shiftKey && ['i', 'j', 'c'].includes(k));
+      const save = mod && ['s', 'u', 'p'].includes(k);
+      const copy = mod && ['c', 'x', 'a'].includes(k) && !editable(e.target);
+      if (devtools || save || copy) e.preventDefault();
+    };
+    document.addEventListener('contextmenu', block);
+    document.addEventListener('copy', block);
+    document.addEventListener('cut', block);
+    document.addEventListener('dragstart', block);
+    document.addEventListener('selectstart', block);
+    document.addEventListener('keydown', keys);
+    return () => {
+      ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((t) => document.removeEventListener(t, block));
+      document.removeEventListener('keydown', keys);
+    };
+  }, []);
+}
+
 export default function App() {
+  useCopyProtection();
   const route = useHashRoute();
   const [, toggle] = useTheme();
   const [menu, setMenu] = useState(false);
