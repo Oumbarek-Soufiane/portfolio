@@ -123,33 +123,53 @@ function Skills() {
 }
 
 const FILTERS = [['all', 'All'], ['full', 'Full-stack'], ['ux', 'UX/UI design'], ['ai', 'AI'], ['design', 'Graphic design']];
+const WORK_ORDER = ['racetimer', 'safesurf', 'fashionflow', 'gst', 'brainstrada', 'notaflow'];
+const WORK_META = {
+  racetimer: { kind: 'Desktop app', ctx: 'Internship · 2026' },
+  safesurf: { kind: 'AI · Chrome extension', ctx: 'Hackathon · 2026' },
+  fashionflow: { kind: 'Full-stack · E-commerce', ctx: 'Project · 2026' },
+  gst: { kind: 'Branding · Logo', ctx: 'Graphic design' },
+  brainstrada: { kind: 'UX/UI · E-learning', ctx: 'Figma prototype' },
+  notaflow: { kind: 'UX/UI · Music', ctx: 'Figma prototype' },
+};
 function Works() {
   const [f, setF] = useState('all');
-  const list = projects.filter((p) => f === 'all' || p.cats.includes(f));
+  const ordered = WORK_ORDER.map((id) => byId[id]).filter(Boolean);
+  const list = ordered.filter((p) => f === 'all' || p.cats.includes(f));
   return (
     <section className="page" id="works">
       <div className="wrap">
         <Title h="Works" s="What I realise — open any project for the full case study" />
         <div className="filters">
-          {FILTERS.map(([k, l]) => <button key={k} className={'pill' + (f === k ? ' on' : '')} onClick={() => setF(k)}>{l}</button>)}
+          {FILTERS.map(([k, l]) => {
+            const n = k === 'all' ? ordered.length : ordered.filter((p) => p.cats.includes(k)).length;
+            return <button key={k} className={'pill' + (f === k ? ' on' : '')} onClick={() => setF(k)}>{l} <small className="cnt">{n}</small></button>;
+          })}
         </div>
-        <div className="works">
-          {list.map((p) => (
-            <article className={'work' + (p.featured && f === 'all' ? ' big' : '')} key={p.id}>
-              <a href={'#' + p.id} className="thumb">
-                {p.thumb.video
-                  ? <video src={p.thumb.video} poster={p.thumb.poster} muted loop playsInline autoPlay preload="metadata" />
-                  : <img src={p.thumb.img} alt={p.title} loading="lazy" />}
-                <span className="cs">Case study</span>
+        <div className="works" key={f}>
+          {list.map((p, i) => {
+            const m = WORK_META[p.id] || {};
+            return (
+              <a href={'#' + p.id} className="work" key={p.id} style={{ animationDelay: i * 60 + 'ms' }}>
+                <div className="thumb">
+                  {p.thumb.video
+                    ? <video src={p.thumb.video} poster={p.thumb.poster} muted loop playsInline autoPlay preload="metadata" />
+                    : <img src={p.thumb.img} alt={p.title} loading="lazy" />}
+                  <span className="num">{String(i + 1).padStart(2, '0')}</span>
+                </div>
+                <div className="work-b">
+                  <span className="kind">{m.kind}</span>
+                  <h3>{p.title}</h3>
+                  <p className="sub">{p.card}</p>
+                  <p className="sum">{p.summary}</p>
+                  <div className="work-f">
+                    <span className="ctx">{m.ctx}</span>
+                    <span className="go">Case study <Icon name="arrow" /></span>
+                  </div>
+                </div>
               </a>
-              <h3>{p.title} — {p.card}</h3>
-              <p>{p.summary}</p>
-              <div className="work-f">
-                <a href={'#' + p.id} className="go">Read case study <Icon name="arrow" /></a>
-                <span className="tag">{p.tag}</span>
-              </div>
-            </article>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

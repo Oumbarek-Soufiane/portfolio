@@ -13,7 +13,7 @@ export const projects = [
     tag: 'Desktop · UX/UI · Full-stack',
     cats: ['full', 'ux'],
     featured: true,
-    thumb: { video: A('racetimer.mp4'), poster: A('racetimer.jpg') },
+    thumb: { img: A('rt-text.jpg') },
     kicker: 'Case study · Internship · Racetimer Morocco',
     h1: ['RaceTimer Scoreboard — broadcasting sports results ', 'in real time'],
     lead: 'Design and development of an interactive desktop application that pushes startlists, running clocks and results to multiple screens for organisers, officials and spectators — deployed live at the 9th Rabat International Marathon.',
