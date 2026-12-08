@@ -511,3 +511,17 @@ img,video{-webkit-user-drag:none;user-drag:none}
 .fig .wm-tile,.lb::after{content:"";position:absolute;inset:0;pointer-events:none}
 .lb::after{content:"© Soufiane Oumbarek · Soufiane Oumbarek · Soufiane Oumbarek";display:grid;place-items:center;font:600 clamp(18px,3vw,34px) Poppins,sans-serif;color:rgba(255,255,255,.22);transform:rotate(-24deg);white-space:nowrap}
 @media print{#root{display:none!important}body::before{content:"© Soufiane Oumbarek — printing this portfolio is disabled.";position:fixed;top:40%;left:0;right:0;text-align:center;font:600 18px Poppins,sans-serif;color:#000}}
+
+/* Screenshot shield: work media is hidden while a capture is likely */
+html.shield .fig img, html.shield .fig video, html.shield .cover img, html.shield .cover video,
+html.shield .sf-card img, html.shield .lp-view img, html.shield .gal img, html.shield .lb img,
+html.shield .lb video, html.shield .work-card img, html.shield .works img, html.shield .hero img{
+  filter:blur(28px) grayscale(1)!important;transition:filter .05s;
+}
+html.shield body::after{
+  content:"© Soufiane Oumbarek — protected work";position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+  font:600 clamp(18px,3vw,34px)/1.3 Poppins,sans-serif;color:#fff;
+  background:rgba(20,20,20,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  pointer-events:none;
+}

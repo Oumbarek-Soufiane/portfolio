@@ -304,9 +304,47 @@ function useCopyProtection() {
     document.addEventListener('dragstart', block);
     document.addEventListener('selectstart', block);
     document.addEventListener('keydown', keys);
+
+    // Screenshot deterrent: hide the work (blur + watermark) whenever a capture is likely.
+    const root = document.documentElement;
+    let timer;
+    const shield = (ms) => {
+      root.classList.add('shield');
+      clearTimeout(timer);
+      if (ms) timer = setTimeout(() => root.classList.remove('shield'), ms);
+    };
+    const unshield = () => { clearTimeout(timer); root.classList.remove('shield'); };
+    const notice = '© Soufiane Oumbarek — screenshots of this portfolio are not permitted.';
+    const shot = (e) => {
+      const k = e.key || '';
+      if (k === 'PrintScreen') {
+        shield(2500);
+        try { navigator.clipboard && navigator.clipboard.writeText(notice).catch(() => {}); } catch (_) {}
+      } else if ((e.metaKey || k === 'Meta' || k === 'OS') && e.shiftKey) {
+        shield(); // Cmd+Shift (macOS) / Win+Shift+S (Windows snipping)
+      }
+    };
+    const shotUp = (e) => {
+      if (e.key === 'PrintScreen') { shot(e); return; }
+      if (!e.metaKey || !e.shiftKey) setTimeout(unshield, 1200);
+    };
+    const vis = () => (document.hidden ? shield() : setTimeout(unshield, 300));
+    const blurWin = () => shield();
+    const focusWin = () => setTimeout(unshield, 300);
+    document.addEventListener('keydown', shot, true);
+    document.addEventListener('keyup', shotUp, true);
+    document.addEventListener('visibilitychange', vis);
+    window.addEventListener('blur', blurWin);
+    window.addEventListener('focus', focusWin);
     return () => {
       ['contextmenu', 'copy', 'cut', 'dragstart', 'selectstart'].forEach((t) => document.removeEventListener(t, block));
       document.removeEventListener('keydown', keys);
+      document.removeEventListener('keydown', shot, true);
+      document.removeEventListener('keyup', shotUp, true);
+      document.removeEventListener('visibilitychange', vis);
+      window.removeEventListener('blur', blurWin);
+      window.removeEventListener('focus', focusWin);
+      clearTimeout(timer);
     };
   }, []);
 }
