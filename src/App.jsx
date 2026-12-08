@@ -335,7 +335,7 @@ export default function App() {
       <footer>
         <div className="wrap">
           <div className="ft">
-            <div><span className="logo">Soufiane</span><small>Software Engineer &amp; UX/UI Designer</small></div>
+            <div><span className="logo">Soufiane</span></div>
             <ul>{NAV.slice(1).map(([k, l]) => <li key={k}><a href={'#' + k}>{l}</a></li>)}</ul>
           </div>
           <p className="copy">© 2026 Soufiane Oumbarek. All rights reserved.</p>
