@@ -366,19 +366,21 @@ export const projects = [
       },
       {
         id: 'wireframes', label: 'Wireframes',
-        title: 'Lo-fi wireframes: structure before style.',
+        title: 'Lo-fi wireframes, designed in Figma.',
         blocks: [
-          { t: 'p', html: 'Greyscale wireframes of the shopper journey and the admin back-office, laid out to the same grid as the final screens.' },
-          { t: 'gal', cols: 4, items: [
-            { src: A('ff-wf-login.png'), title: 'Log in' }, { src: A('ff-wf-home.png'), title: 'Home' }, { src: A('ff-wf-categories.png'), title: 'Categories' }, { src: A('ff-wf-catalog.png'), title: 'Catalog + quick-shop' },
-            { src: A('ff-wf-shipping.png'), title: 'Shipping' }, { src: A('ff-wf-payment.png'), title: 'Payment' }, { src: A('ff-wf-confirmed.png'), title: 'Order confirmed' }, { src: A('ff-wf-orders.png'), title: 'Order history' },
-          ]},
+          { t: 'p', html: 'Before any colour or video, I designed the whole shopping journey as greyscale wireframes in <strong>Figma</strong>: two versions of the landing page (guest and signed-in), the catalog with its filters, the product page, authentication, a three-step checkout and the orders page.' },
           { t: 'gal', items: [
-            { src: A('ff-wf-admindash.png'), title: 'Admin · Dashboard' }, { src: A('ff-wf-adminadd.png'), title: 'Admin · Add product (video upload)' },
+            { src: A('ff-fig-landing_guest.png'), title: 'Landing — guest' }, { src: A('ff-fig-landing_user.png'), title: 'Landing — signed in' },
+          ]},
+          { t: 'gal', cols: 4, items: [
+            { src: A('ff-fig-catalog.png'), title: 'Catalog' }, { src: A('ff-fig-product_detail.png'), title: 'Product detail' },
+            { src: A('ff-fig-login.png'), title: 'Log in' }, { src: A('ff-fig-register.png'), title: 'Register' },
+            { src: A('ff-fig-livraison.png'), title: 'Checkout · delivery' }, { src: A('ff-fig-paiement.png'), title: 'Checkout · payment' },
+            { src: A('ff-fig-confirmation.png'), title: 'Checkout · confirmation' }, { src: A('ff-fig-order.png'), title: 'Orders' },
           ]},
           { t: 'h3', text: 'Wireframe user flow' },
-          { t: 'p', html: 'Orange boxes mark what the shopper clicks; arrows show where it leads.' },
-          { t: 'fig', src: A('ff-flow-wireframe.png'), title: 'Wireframe user flow', cap: 'log in → home → category → quick-shop → shipping → payment → confirmed → order history' },
+          { t: 'p', html: 'The same Figma wireframes, linked in the order a shopper moves through them. Orange boxes mark what they click; arrows show where it leads.' },
+          { t: 'fig', src: A('ff-flow-figma.png'), title: 'Wireframe user flow', cap: 'landing → catalog → product → Add to Bag → log in → delivery → payment → confirmation → orders' },
         ],
       },
       {
