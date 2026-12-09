@@ -83,7 +83,7 @@ function About() {
           <div className="about-img"><img src="assets/portrait.jpg" alt="Portrait" /></div>
           <div>
             <div className="boxes">
-              <div className="box"><Icon name="award" /><h3>Experience</h3><span>2 internships</span></div>
+              <div className="box"><Icon name="award" /><h3>Experience</h3><span>4 internships</span></div>
               <div className="box"><Icon name="case" /><h3>Completed</h3><span>10+ projects</span></div>
               <div className="box"><Icon name="head" /><h3>Languages</h3><span>AR · FR · EN</span></div>
             </div>
@@ -103,7 +103,7 @@ function About() {
 const SKILLS = {
   'UX/UI Design': [['Fg', 'Figma', 'Wireframes · UI kits · prototypes'], ['Ai', 'Adobe Collection', 'Visual & multimedia design'], ['DS', 'Design Systems', 'Tokens · reusable components'], ['UX', 'UX Foundations', 'Gestalt · Fitts · Nielsen'], ['A11', 'Accessibility', 'WCAG 2.1 contrast & legibility'], ['G', 'Google UX Certificate', 'Professional certificate']],
   Frontend: [['Re', 'React.js', 'SPAs · Three.js scenes'], ['Nx', 'Next.js', 'Hybrid React apps'], ['Vu', 'Vue.js', 'Vite · component systems'], ['Ng', 'Angular', 'Signals · RxJS · i18n'], ['El', 'Electron', 'Cross-platform desktop apps'], ['JS', 'JavaScript / TypeScript', 'Core languages of the web']],
-  Backend: [['No', 'Node.js', 'REST · SSE · UDP listeners'], ['Sb', 'Spring Boot', 'Java 21 · Security · JPA'], ['Pg', 'PostgreSQL', 'Hibernate · Flyway'], ['Php', 'PHP', 'Server-side web'], ['Py', 'Python', 'Scripting · ML'], ['C++', 'C · C++ · C# · Java', 'Systems & OOP']],
+  Backend: [['No', 'Node.js', 'Express · Socket.io · SSE · UDP'], ['Sb', 'Spring Boot', 'Java 21 · Security · JPA'], ['Pg', 'PostgreSQL · MongoDB', 'Relational & document data'], ['Php', 'Laravel · PHP', 'Server-side web'], ['Py', 'Python', 'Scripting · ML'], ['C++', 'C · C++ · C# · Java', 'Systems & OOP']],
   'DevOps & AI': [['Git', 'Git & GitHub', 'GitFlow branching'], ['Dk', 'Docker', 'Docker Compose deployments'], ['K8', 'Kubernetes', 'Container orchestration'], ['Aws', 'AWS', 'Cloud services'], ['DL', 'Multimodal Deep Learning', 'GPT · Colab · Kaggle · Jupyter'], ['Rb', 'Robotics & Arduino', 'Embedded C++']],
 };
 function Skills() {
@@ -187,6 +187,8 @@ const EXP = [
   ['Full-Stack Engineer & UI/UX Designer', 'FashionFlow — engineering project', 'Feb 2026 — Mar 2026', ['Video-first Angular storefront with Signals & JWT', 'Spring Boot + PostgreSQL, 200 MB video uploads'], 'fashionflow'],
   ['Software Engineer', 'SafeSurf — engineering project', 'Jan 2026 — Feb 2026', ['Real-time harmful image detection extension', 'Presented at the Google DeepMind Hackathon'], 'safesurf'],
   ['UX/UI Designer & Front-End Developer', 'AMTIC — Link Pro', 'Jun 2025', ['Figma UI & landing-page concepts', 'React.js + Three.js landing with 3D device models']],
+  ['UX/UI Designer & Web Developer', 'El Karama Boussaid School', 'Feb 2025 — Apr 2025', ['Figma UI/UX for a private primary & middle school site', 'React.js front end · Laravel back end, built as a team']],
+  ['Full-Stack Developer Intern', 'Trésorerie Générale du Royaume', 'May 2023 — Jun 2023', ['Real-time staff chat & secure file sharing (Socket.io)', 'React + Tailwind · JWT roles · MongoDB · Docker on-premises']],
 ];
 function Qualification() {
   const [tab, setTab] = useState('edu');
