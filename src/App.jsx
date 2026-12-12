@@ -54,8 +54,8 @@ function Home() {
           </div>
           <div>
             <h1>Soufiane <span className="hl">Oumbarek</span></h1>
-            <div className="role">Software Engineer &amp; UX/UI Designer</div>
-            <p>I design intuitive interfaces in Figma and build them end to end — from real-time desktop apps deployed at live sporting events to AI-powered extensions and full-stack, video-first web platforms.</p>
+            <div className="role">Junior Software Engineer &amp; UX/UI Designer</div>
+            <p>Final-year student looking for a 6-month end-of-studies internship (PFE). I design intuitive interfaces in Figma and build them end to end — from real-time desktop apps deployed at live sporting events to AI-powered extensions and full-stack, video-first web platforms.</p>
             <div className="cta">
               <a href="#contact" className="btn">Say Hello <Icon name="send" /></a>
               <a href="#works" className="btn ghost">View my work</a>
@@ -87,8 +87,8 @@ function About() {
               <div className="box"><Icon name="case" /><h3>Completed</h3><span>10+ projects</span></div>
               <div className="box"><Icon name="head" /><h3>Languages</h3><span>AR · FR · EN</span></div>
             </div>
-            <p>I’m a Software Engineer &amp; UX/UI Designer passionate about creating intuitive digital experiences. I work in Figma with modern design systems, then build what I design with React, Vue, Angular, Node.js and Spring Boot.</p>
-            <p>My most recent work — the RaceTimer Scoreboard desktop app — went live at the 9th Rabat International Marathon. I’m completing my Bac+5 National Diploma of Art &amp; Design (DENSAD) at ENSAD Mohammedia, hold the Google UX Design Professional Certificate, and I’m looking for teams that ship thoughtful products at scale.</p>
+            <p>I’m a final-year student and junior Software Engineer &amp; UX/UI Designer, passionate about creating intuitive digital experiences. I work in Figma with modern design systems, then build what I design with React, Vue, Angular, Node.js and Spring Boot.</p>
+            <p>My most recent work — the RaceTimer Scoreboard desktop app — went live at the 9th Rabat International Marathon. I’m completing my Bac+5 National Diploma of Art &amp; Design (DENSAD) at ENSAD Mohammedia, hold the Google UX Design Professional Certificate, and I’m looking for a 6-month end-of-studies internship (PFE) with a team that ships thoughtful products.</p>
             <div className="cta" style={{ marginTop: 10 }}>
               <a href="#works" className="btn">See case studies <Icon name="arrow" /></a>
               <a href="#contact" className="btn or">Get in touch <Icon name="arrow" /></a>
