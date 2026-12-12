@@ -216,6 +216,14 @@ export const projects = [
             ['Electron', 'System and network access; packages everything as a desktop application.'],
             ['Data', 'In-memory appState state manager shared by processing and distribution.'],
           ]},
+          { t: 'h3', text: 'Quality — tested before every race' },
+          { t: 'p', html: 'A wrong time on a stadium screen is visible to everyone, so the backend is covered by <strong>42 automated tests</strong> on Node’s built-in test runner. FinishLynx packets, the UDP socket and Electron are simulated, so the whole pipeline can be checked in seconds without a camera or a network.' },
+          { t: 'out', items: [
+            { b: '17 tests', s: 'FinishLynx parser: name initials, sprint and marathon times, DNF / DNS / DQ / FS, empty fields' },
+            { b: '18 tests', s: 'UDP listener: running clock to every screen, start list vs results layouts, Clear=1, no duplicates' },
+            { b: '7 tests', s: 'Broadcast server: live state, Server-Sent Events clock, screen routes' },
+          ]},
+          { t: 'chips', items: ['node:test', 'Mocks & fakes', 'UDP', 'Server-Sent Events'] },
         ],
       },
       {
