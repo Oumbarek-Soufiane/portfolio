@@ -105,6 +105,7 @@ const SKILLS = {
   Frontend: [['Re', 'React.js', 'SPAs · Three.js scenes'], ['Nx', 'Next.js', 'Hybrid React apps'], ['Vu', 'Vue.js', 'Vite · component systems'], ['Ng', 'Angular', 'Signals · RxJS · i18n'], ['El', 'Electron', 'Cross-platform desktop apps'], ['JS', 'JavaScript / TypeScript', 'Core languages of the web']],
   Backend: [['No', 'Node.js', 'Express · Socket.io · SSE · UDP'], ['Sb', 'Spring Boot', 'Java 21 · Security · JPA'], ['Pg', 'PostgreSQL · MongoDB', 'Relational & document data'], ['Php', 'Laravel · PHP', 'Server-side web'], ['Py', 'Python', 'Scripting · ML'], ['C++', 'C · C++ · C# · Java', 'Systems & OOP']],
   'DevOps & AI': [['Git', 'Git & GitHub', 'GitFlow branching'], ['Dk', 'Docker', 'Docker Compose deployments'], ['K8', 'Kubernetes', 'Container orchestration'], ['Aws', 'AWS', 'Cloud services'], ['DL', 'Multimodal Deep Learning', 'GPT · Colab · Kaggle · Jupyter'], ['Rb', 'Robotics & Arduino', 'Embedded C++']],
+  'Testing & CI': [['Ju', 'JUnit 5 · Mockito', 'Spring Boot unit tests'], ['Je', 'Jest · Supertest', 'Node.js API tests'], ['RTL', 'Testing Library', 'React & UI behaviour'], ['Py', 'pytest', 'Python & FastAPI'], ['Ka', 'Jasmine · Karma', 'Angular unit tests'], ['CI', 'GitHub Actions', 'Tests on every push']],
 };
 function Skills() {
   const [tab, setTab] = useState('UX/UI Design');

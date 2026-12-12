@@ -6,6 +6,11 @@ export default defineConfig({
   plugins: [react()],
   base: '/portfolio/',
   build: { assetsInlineLimit: 0 },
+  test: {
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.js'],
+    css: false,
+  },
   server: {
     host: '0.0.0.0',
     port: 5173,

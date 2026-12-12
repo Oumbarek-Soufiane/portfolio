@@ -454,6 +454,14 @@ export const projects = [
             { title: 'Telemetry & recommendations', text: 'Views, cart additions and 1–5 star ratings feed “Selected For You” and “Similar Products”.' },
           ]},
           { t: 'chips', items: ['Angular', 'TypeScript', 'Signals', 'RxJS', 'Java 21', 'Spring Boot 3', 'Spring Security', 'PostgreSQL', 'Flyway', 'Docker'] },
+          { t: 'h3', text: 'Quality — automated tests on every push' },
+          { t: 'p', html: 'Each service has its own test suite, and <strong>GitHub Actions</strong> runs all three in parallel on every push and pull request. Databases, Stripe and Kafka are mocked, so the whole suite runs in seconds. <a href="https://github.com/Oumbarek-Soufiane/fashionflow/actions/workflows/tests.yml" target="_blank" rel="noopener">See the latest test run ↗</a>' },
+          { t: 'out', items: [
+            { b: '23 tests', s: 'Spring Boot — JUnit 5 + Mockito: JWT security, checkout totals, no overselling, Stripe webhook, upload limits' },
+            { b: '22 tests', s: 'AI engine — pytest: recommendation quality, cold-start fallback, training edge cases' },
+            { b: '24 tests', s: 'Angular — Jasmine + Karma: Signals cart, route guards, automatic token refresh' },
+          ]},
+          { t: 'chips', items: ['JUnit 5', 'Mockito', 'pytest', 'Jasmine', 'Karma', 'GitHub Actions CI'] },
         ],
       },
       {
@@ -635,7 +643,14 @@ export const projects = [
             ['Popup UI', 'Parent dashboard: PIN setup, protection status, PIN-protected pause and resume, scan and block counters.'],
           ]},
           { t: 'p', html: 'Version control and collaboration were managed with <strong>Git &amp; GitHub</strong>, and a dedicated demo page (Nature Lover, Travel Guide, News Alert posts) made the behaviour easy to show live to the judges.' },
-          { t: 'chips', items: ['Chrome Extension', 'JavaScript', 'Service Worker', 'Multimodal AI', 'Git', 'GitHub'] },
+          { t: 'h3', text: 'Quality — tested like a product, not a demo' },
+          { t: 'p', html: 'After the hackathon I added automated tests to both versions of the extension. The AI model and the network are mocked, so the tests are fast, free and need no API key, and <strong>GitHub Actions</strong> runs them on every push. <a href="https://github.com/Oumbarek-Soufiane/nudity-violence_detection_extenstion_video_image/actions/workflows/tests.yml" target="_blank" rel="noopener">See the latest test run ↗</a>' },
+          { t: 'out', items: [
+            { b: '38 tests', s: 'across the image-only and image + video versions' },
+            { b: 'API', s: 'Jest + Supertest: verdict parsing, video processing, text moderation, rate limiting, error paths' },
+            { b: 'Popup', s: 'React Testing Library: parental PIN setup, PIN-protected pause, counters' },
+          ]},
+          { t: 'chips', items: ['Chrome Extension', 'JavaScript', 'Service Worker', 'Multimodal AI', 'Jest', 'Supertest', 'React Testing Library', 'GitHub Actions CI', 'Git', 'GitHub'] },
         ],
       },
       {

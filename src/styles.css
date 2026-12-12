@@ -535,3 +535,6 @@ html.shield body::after{
   }
   img,video{-webkit-touch-callout:none;-webkit-user-drag:none;pointer-events:auto}
 }
+
+/* Inline links inside case-study text */
+main p a{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px}
