@@ -470,6 +470,15 @@ export const projects = [
             { b: '24 tests', s: 'Angular — Jasmine + Karma: Signals cart, route guards, automatic token refresh' },
           ]},
           { t: 'chips', items: ['JUnit 5', 'Mockito', 'pytest', 'Jasmine', 'Karma', 'GitHub Actions CI'] },
+          { t: 'h3', text: 'Delivery — from push to container images' },
+          { t: 'p', html: 'A second GitHub Actions pipeline turns every push to <code>main</code> into release-ready containers: it tests and builds each service, scans the backend image for vulnerabilities with <strong>Trivy</strong>, then publishes versioned Docker images to <strong>GitHub Container Registry</strong>. The Kubernetes manifests and a rolling-update step with automatic rollback are in place, ready to run as soon as a cluster is connected. <a href="https://github.com/Oumbarek-Soufiane/fashionflow/actions/workflows/ci-cd.yml" target="_blank" rel="noopener">See the pipeline ↗</a>' },
+          { t: 'flow', items: [
+            { title: 'Push', text: 'Every push to main starts the pipeline' },
+            { title: 'Test & build', text: 'Spring Boot, Angular and the AI engine in parallel' },
+            { title: 'Scan', text: 'Trivy checks the backend image for known vulnerabilities' },
+            { title: 'Publish', text: 'Versioned Docker images on GitHub Container Registry' },
+            { title: 'Roll out', text: 'Kubernetes rolling update with auto-rollback, once a cluster is connected' },
+          ]},
         ],
       },
       {
