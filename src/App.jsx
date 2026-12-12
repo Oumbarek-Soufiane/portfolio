@@ -88,10 +88,10 @@ function About() {
               <div className="box"><Icon name="head" /><h3>Languages</h3><span>AR · FR · EN</span></div>
             </div>
             <p>I’m a Software Engineer &amp; UX/UI Designer passionate about creating intuitive digital experiences. I work in Figma with modern design systems, then build what I design with React, Vue, Angular, Node.js and Spring Boot.</p>
-            <p>My most recent work — the RaceTimer Scoreboard desktop app — went live at the 9th Rabat International Marathon. I’m completing my engineering degree at ENSAD Mohammedia, hold the Google UX Design Professional Certificate, and I’m looking for teams that ship thoughtful products at scale.</p>
+            <p>My most recent work — the RaceTimer Scoreboard desktop app — went live at the 9th Rabat International Marathon. I’m completing my Bac+5 National Diploma of Art &amp; Design (DENSAD) at ENSAD Mohammedia, hold the Google UX Design Professional Certificate, and I’m looking for teams that ship thoughtful products at scale.</p>
             <div className="cta" style={{ marginTop: 10 }}>
-              <a href="Soufiane_Oumbarek_CV.pdf" download="Soufiane_Oumbarek_CV.pdf" target="_blank" rel="noopener" className="btn">Download CV <Icon name="download" /></a>
-              <a href="#works" className="btn or">See case studies <Icon name="arrow" /></a>
+              <a href="#works" className="btn">See case studies <Icon name="arrow" /></a>
+              <a href="#contact" className="btn or">Get in touch <Icon name="arrow" /></a>
             </div>
           </div>
         </div>

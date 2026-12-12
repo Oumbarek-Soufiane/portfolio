@@ -56,12 +56,12 @@ describe('navigation', () => {
 });
 
 describe('links', () => {
-  test('Download CV points at the PDF', async () => {
+  test('there is no public CV download (CVs are sent per application)', async () => {
     render(<App />);
     await go('about');
-    const cv = screen.getByRole('link', { name: /download cv/i });
-    expect(cv).toHaveAttribute('href', 'Soufiane_Oumbarek_CV.pdf');
-    expect(cv).toHaveAttribute('download');
+    expect(screen.queryByRole('link', { name: /download cv/i })).toBeNull();
+    expect(document.querySelector('a[href$=".pdf"]')).toBeNull();
+    expect(screen.getByRole('link', { name: /see case studies/i })).toHaveAttribute('href', '#works');
   });
 
   test('GitHub and LinkedIn go to the right profiles', () => {

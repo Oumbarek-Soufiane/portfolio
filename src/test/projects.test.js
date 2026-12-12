@@ -62,9 +62,7 @@ describe('portfolio projects', () => {
 });
 
 describe('downloads', () => {
-  test('the CV behind "Download CV" exists and is a real PDF', () => {
-    const cv = resolve(PUBLIC, 'Soufiane_Oumbarek_CV.pdf');
-    expect(existsSync(cv)).toBe(true);
-    expect(readFileSync(cv).subarray(0, 5).toString()).toBe('%PDF-');
+  test('no CV is published with the site', () => {
+    expect(existsSync(resolve(PUBLIC, 'Soufiane_Oumbarek_CV.pdf'))).toBe(false);
   });
 });
