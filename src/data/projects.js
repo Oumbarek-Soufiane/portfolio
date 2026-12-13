@@ -770,6 +770,36 @@ export const projects = [
         ],
       },
       {
+        id: 'infra', label: 'AI infrastructure',
+        title: 'From an API call per image to a moderation service.',
+        blocks: [
+          { t: 'p', html: 'The hackathon version sent <strong>every image</strong> to a paid multimodal API. After the event I rebuilt the back end as a production-style inference service: open-source models answer most images on a plain CPU, and the paid API only sees the images they are unsure about.' },
+          { t: 'flow', items: [
+            { title: 'Cache', text: 'Images seen before (logos, avatars) are answered instantly from a shared Redis cache' },
+            { title: 'Coalesce', text: 'Identical images arriving together share one analysis' },
+            { title: 'Batch', text: 'Up to 16 images share one model run; a full queue answers “busy” instead of slowing down' },
+            { title: 'Local models', text: 'NudeNet for nudity and CLIP for violence, both ONNX on CPU' },
+            { title: 'Second opinion', text: 'Only uncertain images go to Gemini; if it is down, the image stays blurred' },
+          ]},
+          { t: 'h3', text: 'Measured, not guessed' },
+          { t: 'p', html: 'Every change runs a benchmark in CI against the real Docker image: 200 everyday photos, 16 clients at once, a 4-core machine with no GPU.' },
+          { t: 'table', head: ['Set-up', 'Throughput', 'Median latency', 'Decided without paid API'], rows: [
+            ['One image at a time (baseline)', '6.8 images/s', '2.32 s', '84%'],
+            ['Micro-batching', '13.3 images/s (2×)', '1.17 s', '82%'],
+            ['Batching + cache, images seen 3×', '39 images/s (5.7×)', '33 ms', '84%'],
+          ]},
+          { t: 'out', items: [
+            { b: '2×', s: 'throughput from batching on the same CPU' },
+            { b: '33 ms', s: 'median answer for images seen before' },
+            { b: '84%', s: 'of everyday photos decided without a paid API call' },
+          ]},
+          { t: 'p', html: 'One honest result: <strong>1–2% of everyday photos were blocked by mistake</strong>, because the thresholds are untuned starting points. Tuning them on labelled data, or sending borderline violence scores to the second opinion, is the next step. <a href="https://github.com/Oumbarek-Soufiane/nudity-violence_detection_extenstion_video_image/tree/main/moderation-service" target="_blank" rel="noopener">Code, benchmark and limits ↗</a>' },
+          { t: 'h3', text: 'Built to run in production' },
+          { t: 'p', html: 'Prometheus metrics and a live dashboard show latency, batch sizes, cache hits and paid calls. The service ships as a Docker image through CI/CD, with Kubernetes manifests that autoscale from 2 to 8 replicas, take a pod out of rotation while its queue is full, and run without root. Image URLs that point to private addresses are refused, so the service cannot be used to reach internal systems. 55 automated tests cover the pipeline.' },
+          { t: 'chips', items: ['Python', 'FastAPI', 'ONNX Runtime', 'NudeNet', 'CLIP', 'Redis', 'Prometheus', 'Docker', 'Kubernetes', 'GitHub Actions'] },
+        ],
+      },
+      {
         id: 'outcome', label: 'Outcome',
         title: 'Presented at the Google DeepMind Hackathon.',
         blocks: [
