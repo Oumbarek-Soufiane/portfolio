@@ -131,7 +131,7 @@ const WORK_META = {
   safesurf: { kind: 'AI · Chrome extension', ctx: 'Hackathon · 2026' },
   fashionflow: { kind: 'Full-stack · E-commerce', ctx: 'Project · 2026' },
   gst: { kind: 'Branding · Logo', ctx: 'Graphic design' },
-  brainstrada: { kind: 'UX/UI · E-learning', ctx: 'Figma prototype' },
+  brainstrada: { kind: 'UX/UI · E-learning', ctx: 'Redesign · design system' },
   notaflow: { kind: 'UX/UI · Social music · AI', ctx: 'Figma prototype' },
 };
 function Works() {
