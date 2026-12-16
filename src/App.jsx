@@ -55,7 +55,7 @@ function Home() {
           <div>
             <h1>Soufiane <span className="hl">Oumbarek</span></h1>
             <div className="role">Junior Software Engineer &amp; UX/UI Designer</div>
-            <p>Final-year student looking for a 6-month end-of-studies internship (PFE). I design intuitive interfaces in Figma and build them end to end — from real-time desktop apps deployed at live sporting events to AI-powered extensions and full-stack, video-first web platforms.</p>
+            <p>Final-year student looking for a 6-month end-of-studies internship (PFE). As a software engineer I build full-stack web apps, real-time desktop apps and AI services — Java &amp; Spring Boot, Node.js, React, Vue and Angular, tested and shipped through CI. As a UX/UI designer I design them first in Figma, so what I design is what I ship.</p>
             <div className="cta">
               <a href="#contact" className="btn">Say Hello <Icon name="send" /></a>
               <a href="#works" className="btn ghost">View my work</a>
@@ -87,8 +87,8 @@ function About() {
               <div className="box"><Icon name="case" /><h3>Completed</h3><span>10+ projects</span></div>
               <div className="box"><Icon name="head" /><h3>Languages</h3><span>AR · FR · EN</span></div>
             </div>
-            <p>I’m a final-year student and junior Software Engineer &amp; UX/UI Designer, passionate about creating intuitive digital experiences. I work in Figma with modern design systems, then build what I design with React, Vue, Angular, Node.js and Spring Boot.</p>
-            <p>My most recent work — the RaceTimer Scoreboard desktop app — went live at the 9th Rabat International Marathon. I’m completing my Bac+5 National Diploma of Art &amp; Design (DENSAD) at ENSAD Mohammedia, hold the Google UX Design Professional Certificate, and I’m looking for a 6-month end-of-studies internship (PFE) with a team that ships thoughtful products.</p>
+            <p>I’m a final-year student and junior Software Engineer &amp; UX/UI Designer. On the engineering side I build full-stack and real-time applications with Java &amp; Spring Boot, Node.js, React, Vue and Angular, PostgreSQL, Redis and Docker — with automated tests (JUnit, Jest, pytest) and CI pipelines on every push. On the design side I work in Figma with modern design systems, then build what I design myself.</p>
+            <p>My recent work: the RaceTimer Scoreboard desktop app (Electron, Vue.js, Node.js, UDP) went live at the 9th Rabat International Marathon, and I rebuilt SafeSurf’s back end as an AI moderation service (FastAPI, ONNX models, Redis cache, micro-batching) benchmarked in CI. I’m completing my Bac+5 National Diploma of Art &amp; Design (DENSAD) at ENSAD Mohammedia, hold the Google UX Design Professional Certificate, and I’m looking for a 6-month end-of-studies internship (PFE) in software engineering or product design.</p>
             <div className="cta" style={{ marginTop: 10 }}>
               <a href="#works" className="btn">See case studies <Icon name="arrow" /></a>
               <a href="#contact" className="btn or">Get in touch <Icon name="arrow" /></a>
