@@ -125,9 +125,10 @@ function Skills() {
 }
 
 const FILTERS = [['all', 'All'], ['full', 'Full-stack'], ['ux', 'UX/UI design'], ['ai', 'AI'], ['design', 'Graphic design']];
-const WORK_ORDER = ['racetimer', 'safesurf', 'fashionflow', 'gst', 'brainstrada', 'notaflow'];
+const WORK_ORDER = ['racetimer', 'walkhadmaa', 'safesurf', 'fashionflow', 'gst', 'brainstrada', 'notaflow'];
 const WORK_META = {
   racetimer: { kind: 'Desktop app · FinishLynx', ctx: 'Internship · 2026' },
+  walkhadmaa: { kind: 'Mobile app · Flutter · AI', ctx: 'Academic project · 2026' },
   safesurf: { kind: 'AI · Chrome extension', ctx: 'Hackathon · 2026' },
   fashionflow: { kind: 'Full-stack · E-commerce', ctx: 'Project · 2026' },
   gst: { kind: 'Branding · Logo', ctx: 'Graphic design' },
@@ -152,7 +153,7 @@ function Works() {
           {list.map((p, i) => {
             const m = WORK_META[p.id] || {};
             return (
-              <a href={'#' + p.id} className="work" key={p.id} style={{ animationDelay: i * 60 + 'ms' }}>
+              <a href={'#' + p.id + (f !== 'all' && p.parts?.[f] ? '/' + f : '')} className="work" key={p.id} style={{ animationDelay: i * 60 + 'ms' }}>
                 <div className="thumb">
                   {p.thumb.video
                     ? <video src={p.thumb.video} poster={p.thumb.poster} muted loop playsInline autoPlay preload="metadata" />
@@ -371,7 +372,8 @@ export default function App() {
     addEventListener('keydown', k); return () => removeEventListener('keydown', k);
   }, []);
 
-  const project = byId[route];
+  const [base, sub] = route.split('/');
+  const project = byId[base];
   const Page = PAGES[route] || Home;
   const activeNav = project ? 'works' : (PAGES[route] ? route : 'home');
 
@@ -396,7 +398,7 @@ export default function App() {
       </header>
 
       <main key={route} className="route">
-        {project ? <CaseStudy p={project} go={go} onZoom={setZoom} />
+        {project ? <CaseStudy p={project} go={go} onZoom={setZoom} focus={sub} />
           : route === 'home' || !PAGES[route]
             ? <div className="stack">{Object.values(PAGES).map((P, i) => <P key={i} />)}</div>
             : <Page />}

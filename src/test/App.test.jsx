@@ -55,6 +55,24 @@ describe('navigation', () => {
   });
 });
 
+describe('case-study parts', () => {
+  test('a filtered link opens the case study on the chosen part', async () => {
+    render(<App />);
+    await go('walkhadmaa/ai');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('WalKhadmaa');
+    expect(document.querySelectorAll('.part-banner')).toHaveLength(3);
+    expect([...document.querySelectorAll('.toc-part')].map((e) => e.textContent)).toEqual(['Part 1 · UX/UI design', 'Part 2 · Development', 'Part 3 · AI']);
+  });
+
+  test('the AI filter links WalKhadmaa to its AI part', async () => {
+    render(<App />);
+    await go('works');
+    fireEvent.click(screen.getByRole('button', { name: /^AI/ }));
+    const link = [...document.querySelectorAll('a.work')].find((a) => a.textContent.includes('WalKhadmaa'));
+    expect(link).toHaveAttribute('href', '#walkhadmaa/ai');
+  });
+});
+
 describe('links', () => {
   test('there is no public CV download (CVs are sent per application)', async () => {
     render(<App />);

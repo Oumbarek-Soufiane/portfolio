@@ -538,3 +538,12 @@ html.shield body::after{
 
 /* Inline links inside case-study text */
 main p a{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- case studies split into parts (UX/UI · Development · AI) ---------- */
+.toc-i{display:grid}
+.toc-part{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--title);padding:14px 0 4px 16px}
+.toc-i:first-child .toc-part{padding-top:4px}
+.part-banner{margin:0 0 34px;padding:22px 26px;border-radius:var(--r-lg);background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent)}
+.part-banner small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)}
+.part-banner b{display:block;font-size:clamp(24px,3vw,32px);font-weight:700;color:var(--title);line-height:1.2;margin:4px 0 6px}
+.chap .part-banner p{margin:0;color:var(--text)}

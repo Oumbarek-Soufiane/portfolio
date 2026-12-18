@@ -200,7 +200,7 @@ function Block({ b, onZoom }) {
   }
 }
 
-export default function CaseStudy({ p, go, onZoom }) {
+export default function CaseStudy({ p, go, onZoom, focus }) {
   const [active, setActive] = useState(p.chapters[0].id);
   const idx = projects.findIndex((x) => x.id === p.id);
   const next = projects[(idx + 1) % projects.length];
@@ -215,6 +215,21 @@ export default function CaseStudy({ p, go, onZoom }) {
   }, [p.id]);
 
   const jump = (id) => document.querySelector(`[data-ch="${id}"]`)?.scrollIntoView({ behavior: 'smooth' });
+
+  // Opened from a Works filter (#walkhadmaa/ai): go straight to that part of the case study.
+  useEffect(() => {
+    const first = focus && p.parts?.[focus] && p.chapters.find((c) => c.part === focus);
+    if (!first) return;
+    const t = setTimeout(() => document.querySelector(`[data-ch="${first.id}"]`)?.scrollIntoView?.({ behavior: 'smooth' }), 350);
+    return () => clearTimeout(t);
+  }, [p, focus]);
+
+  // A part starts where a chapter's part differs from the previous one.
+  const partStart = (i) => {
+    const c = p.chapters[i];
+    return p.parts && c.part && p.parts[c.part] && (i === 0 || p.chapters[i - 1].part !== c.part) ? p.parts[c.part] : null;
+  };
+  const partNo = (key) => Object.keys(p.parts || {}).indexOf(key) + 1;
 
   return (
     <div className="page cs">
@@ -234,15 +249,28 @@ export default function CaseStudy({ p, go, onZoom }) {
       </div>
       <div className="wrap cs-body">
         <aside className="toc">
-          {p.chapters.map((c, i) => (
-            <button key={c.id} className={active === c.id ? 'on' : ''} onClick={() => jump(c.id)}>
-              {String(i + 1).padStart(2, '0')} · {c.label}
-            </button>
-          ))}
+          {p.chapters.map((c, i) => {
+            const part = partStart(i);
+            return (
+              <div key={c.id} className="toc-i">
+                {part && <span className="toc-part">Part {partNo(c.part)} · {part.label}</span>}
+                <button className={active === c.id ? 'on' : ''} onClick={() => jump(c.id)}>
+                  {String(i + 1).padStart(2, '0')} · {c.label}
+                </button>
+              </div>
+            );
+          })}
         </aside>
         <div>
           {p.chapters.map((c, i) => (
             <div className="chap" key={c.id} data-ch={c.id}>
+              {partStart(i) && (
+                <div className="part-banner">
+                  <small>Part {partNo(c.part)}</small>
+                  <b>{partStart(i).label}</b>
+                  <p>{partStart(i).intro}</p>
+                </div>
+              )}
               <span className="num">{String(i + 1).padStart(2, '0')} — {c.label.toUpperCase()}</span>
               <h2>{c.title}</h2>
               {c.blocks.map((b, j) => <Block key={j} b={b} onZoom={onZoom} />)}

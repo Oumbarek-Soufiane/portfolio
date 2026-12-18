@@ -317,6 +317,347 @@ export const projects = [
     ],
   },
 
+  /* ============================ WALKHADMAA ============================ */
+  {
+    id: 'walkhadmaa',
+    title: 'WalKhadmaa',
+    card: 'AI-assisted job search & recruiting app for Morocco',
+    summary: 'A Flutter + Firebase mobile app where candidates find jobs that fit them and recruiters hire faster — designed in Figma, built in 10 Scrum sprints, with Gemini AI for match scores, a job-search assistant and cover letters.',
+    tag: 'Mobile · UX/UI · Flutter · AI',
+    cats: ['ux', 'full', 'ai'],
+    featured: true,
+    thumb: { video: A('walkhadmaa.mp4'), poster: A('walkhadmaa.jpg') },
+    kicker: 'Case study · Academic project · ENSAD Mohammedia',
+    h1: ['WalKhadmaa — the job app that ', 'matches people to work', ', in French and Arabic'],
+    lead: 'A two-sided mobile app for the Moroccan job market: <strong>candidates</strong> search, get AI-ranked offers and follow every application in real time; <strong>recruiters</strong> publish, sort and interview from their phone; <strong>administrators</strong> moderate the platform. This case study is told three times — once per discipline: <strong>UX/UI design</strong>, <strong>development</strong> and <strong>AI</strong>.',
+    meta: [
+      ['Role', 'UX/UI Designer & Flutter Developer · team of 2'],
+      ['Context', 'ENSAD Mohammedia · Project management · 2026–2027'],
+      ['Stack', 'Flutter · Firebase · Gemini (Firebase AI Logic)'],
+      ['Method', 'Scrum · 10 sprints in Jira'],
+    ],
+    cover: { video: A('walkhadmaa-demo.mp4'), poster: A('wk-demo-poster.jpg') },
+    parts: {
+      ux: { label: 'UX/UI design', intro: 'Research, information architecture, flows, low- to high-fidelity screens and a design system — the process that decides what the app should be.' },
+      full: { label: 'Development', intro: 'Architecture, Scrum delivery and the engineering problems of shipping a secure two-sided app on a free Firebase plan.' },
+      ai: { label: 'AI', intro: 'Which AI technology was used, where it helps, and how it was made reliable, private and cheap.' },
+    },
+    chapters: [
+      {
+        id: 'overview', label: 'Overview',
+        title: 'One app, three users, one main problem.',
+        blocks: [
+          { t: 'p', html: 'WalKhadmaa (“<em>wal khadma</em>” — Moroccan for “and the job?”) connects three kinds of users. Each discipline below tackles a different side of the same main problem.' },
+          { t: 'cards', cols: 3, items: [
+            { ic: 'users', title: 'Candidates', text: 'Find relevant offers, apply in three taps, follow every status, talk to recruiters.' },
+            { ic: 'case', title: 'Recruiters', text: 'Publish offers, sort applications, keep team notes, schedule interviews, read statistics.' },
+            { ic: 'shield', title: 'Administrators', text: 'Review reported offers, verify companies, follow the platform’s health.' },
+          ]},
+          { t: 'h3', text: 'The main problem' },
+          { t: 'quote', text: '“Young Moroccan job seekers and small-business recruiters have no single, trustworthy, mobile-first place to meet: offers are scattered, applications get no answer, and nobody helps candidates see which jobs really fit them.”' },
+          { t: 'p', html: 'That main problem breaks down into sub-problems that each discipline solved in its own way:' },
+          { t: 'flow', cols: 3, items: [
+            { title: 'UX/UI design', text: 'Feedback, trust, effort and language — make the journey clear for every user' },
+            { title: 'Development', text: 'Security, real time and cost — ship it reliably on a free plan in 10 sprints' },
+            { title: 'AI', text: 'Relevance and writing — help without inventing, leaking data or costing money' },
+          ]},
+        ],
+      },
+
+      /* ---------------- PART 1 — UX/UI DESIGN ---------------- */
+      {
+        id: 'research', label: 'UX research', part: 'ux',
+        title: 'The people who need it most are young, connected and unanswered.',
+        blocks: [
+          { t: 'p', html: 'I started with desk research on the Moroccan labour market and on how people get online. The numbers set the brief: the app must speak to <strong>young graduates first</strong>, and it must be <strong>mobile-first</strong>.' },
+          { t: 'stats', items: [
+            { b: '37.2%', s: 'unemployment rate of 15–24 year-olds in Morocco in 2025, versus 13% for the whole country.', src: 'HCP, 2026', href: 'https://www.hcp.ma/file/247824/' },
+            { b: '19.1%', s: 'unemployment rate of graduates in 2025 — graduates remain among the most affected groups.', src: 'HCP, 2026', href: 'https://www.hcp.ma/file/247824/' },
+            { b: '52.9%', s: 'of unemployed people in 2025 had never worked — first jobs are the hardest to find.', src: 'HCP, 2026', href: 'https://www.hcp.ma/file/247824/' },
+            { b: '112.6%', s: 'internet penetration rate in Morocco at the end of 2025, driven by mobile.', src: 'ANRT, 2026', href: 'https://fr.allafrica.com/stories/202603180488.html' },
+          ]},
+          { t: 'h3', text: 'Benchmark' },
+          { t: 'table', head: ['Where people look today', 'What works', 'What hurts'], rows: [
+            ['Generic job boards', 'Many offers, filters', 'Desktop-first, long forms, no status after applying'],
+            ['Professional social networks', 'Company pages, networking', 'Built for experienced profiles, little for first jobs'],
+            ['Social-media groups', 'Fast, local, mobile', 'No structure, no follow-up, unverified recruiters'],
+          ]},
+          { t: 'p', html: 'The gap: nothing combined <strong>mobile speed</strong>, <strong>structured applications with feedback</strong> and <strong>trust signals</strong> — in French and Arabic.' },
+        ],
+      },
+      {
+        id: 'personas', label: 'Personas', part: 'ux',
+        title: 'Who WalKhadmaa is for.',
+        blocks: [
+          { t: 'p', html: 'Three proto-personas built from the research. They are <strong>composites, not real individuals</strong>.' },
+          { t: 'personas', items: [
+            { name: 'Salma', age: 23, role: 'New computer-science graduate · Casablanca', quote: 'I send CVs everywhere and never know if anyone read them.',
+              goals: ['Find a first job that matches her skills', 'Apply quickly from her phone', 'Know where each application stands'],
+              pains: ['Offers scattered across sites and groups', 'Silence after applying', 'Writing a new cover letter every time'],
+              help: 'AI match scores, applying in three taps with an AI-drafted letter, and a live status for every application.',
+              evidence: 'Youth (37.2%) and graduate (19.1%) unemployment, and first-job seekers (HCP, 2025 data).' },
+            { name: 'Karim', age: 38, role: 'Co-founder & recruiter · 30-person digital agency', quote: 'I don’t have an HR team — I recruit between two client meetings.',
+              goals: ['Publish an offer in minutes', 'Shortlist quickly', 'Share the work with a colleague'],
+              pains: ['Hundreds of unsorted CVs by email', 'No history of who was contacted', 'Candidates doubt small companies'],
+              help: 'Status pipeline, screening questions, private team notes, interview scheduling and a verified-company badge.',
+              evidence: 'Benchmark: generic boards and social groups give recruiters no structured pipeline.' },
+            { name: 'Nadia', age: 31, role: 'Platform administrator', quote: 'One fake offer is enough to make candidates leave.',
+              goals: ['Remove fraudulent offers fast', 'Verify real companies', 'See how the platform is used'],
+              pains: ['Fake offers asking for money', 'No visibility on activity'],
+              help: 'A moderation queue for reported offers, a company-badge switch and platform statistics.',
+              evidence: 'Benchmark: unverified recruiters in social-media groups.' },
+          ]},
+          { t: 'sources', items: [
+            { title: 'Note d’information sur la situation du marché du travail en 2025', pub: 'Haut-Commissariat au Plan (HCP), February 2026', href: 'https://www.hcp.ma/file/247824/' },
+            { title: 'Chômage : le taux recule mais reste élevé à 13% en 2025', pub: 'Le360, February 2026', href: 'https://fr.le360.ma/economie/chomage-le-taux-recule-mais-reste-eleve-a-13-en-2025_OMADTCAE4RG7FGWEOQZTJDB3JQ/' },
+            { title: 'Téléphonie mobile — 59,16 millions d’abonnés à fin décembre 2025 (ANRT dashboard)', pub: 'AllAfrica / MAP, March 2026', href: 'https://fr.allafrica.com/stories/202603180488.html' },
+          ]},
+        ],
+      },
+      {
+        id: 'ux-problems', label: 'UX problems & solutions', part: 'ux',
+        title: 'Main UX problem: the journey gives no feedback and no reason to trust it.',
+        blocks: [
+          { t: 'quote', text: '“How might we make finding, applying and recruiting feel clear, fast and trustworthy on a phone — for a first-time job seeker and a recruiter without an HR team?”' },
+          { t: 'ch', labels: ['Sub-problem', 'Sub-solution'], items: [
+            { a: 'Applications disappear into a void', ad: 'Candidates never know whether a recruiter opened their file.', b: 'A visible status for every application', bd: 'Sent → In review → Interview → Decision, with a timeline, colour-coded chips and a notification centre.' },
+            { a: 'Too much effort on a small screen', ad: 'Long forms and re-typing the same profile discourage applying.', b: 'Profile once, apply in three taps', bd: 'A completion gauge guides the profile; saved preferences pre-fill filters; applying reuses the profile and CV.' },
+            { a: 'Nothing proves an offer is real', ad: 'Fake offers and unknown companies make candidates hesitate.', b: 'Trust signals everywhere', bd: 'Verified-company badge, “report this offer” on every job, and an admin moderation queue.' },
+            { a: 'Recruiters drown in CVs', ad: 'Small companies sort applications by hand, with no shared memory.', b: 'A pipeline built for small teams', bd: 'Status filters, screening questions, private notes, interview scheduling and a dashboard.' },
+            { a: 'One language does not fit all', ad: 'Users read French and Arabic; sign-up friction loses people.', b: 'Arabic RTL, onboarding and Google sign-in', bd: 'The whole interface flips right-to-left; three onboarding screens and one-tap Google sign-in lower the entry cost.' },
+          ]},
+        ],
+      },
+      {
+        id: 'ux-process', label: 'Design process', part: 'ux',
+        title: 'From user stories to a tested prototype, sprint by sprint.',
+        blocks: [
+          { t: 'flow', items: [
+            { title: 'Research', text: 'Desk research, benchmark, personas' },
+            { title: 'User stories', text: 'Written and estimated in Jira, per role' },
+            { title: 'Architecture', text: 'Site map and user flows per role' },
+            { title: 'Low-fidelity', text: 'Grey layouts to validate structure' },
+            { title: 'High-fidelity', text: 'Design system applied, Figma prototype' },
+          ]},
+          { t: 'p', html: 'Design ran <strong>one sprint ahead of development</strong>: the screens of sprint N were wireframed and validated during sprint N−1, then handed to Flutter with the same tokens (colours, radius, spacing) as the code.' },
+        ],
+      },
+      {
+        id: 'sitemap', label: 'Site map', part: 'ux',
+        title: 'Three roles, one shared core.',
+        blocks: [
+          { t: 'sitemap', root: 'WalKhadmaa', children: [
+            { label: 'Shared', children: ['Onboarding', 'Sign up / sign in', 'Google sign-in', 'Forgot password', 'Messages', 'Notifications', 'Account & language'] },
+            { label: 'Candidate', accent: true, children: ['Jobs + recommendations', 'Search & filters', 'Map', 'Job detail', 'Apply', 'My applications', 'Favourites', 'Profile & PDF CV', 'AI assistant'] },
+            { label: 'Recruiter', accent: true, children: ['My jobs + dashboard', 'Post / duplicate a job', 'Applications', 'Candidate file & notes', 'Interviews', 'CV library', 'Company & team'] },
+            { label: 'Administrator', children: ['Moderation', 'Company badges', 'Platform statistics'] },
+          ]},
+        ],
+      },
+      {
+        id: 'userflow', label: 'User flows', part: 'ux',
+        title: 'One flow per role, from intent to result.',
+        blocks: [
+          { t: 'userflow', title: 'Flow 1 — Candidate applies', legend: true, steps: [
+            { label: 'Open app', type: 'start' }, { label: 'Recommended jobs', type: 'screen' }, { label: 'Open a job', type: 'action' }, { label: 'Profile complete?', type: 'decision' },
+            { label: 'Apply (+ AI letter)', type: 'action' }, { label: 'Status timeline', type: 'screen' }, { label: 'Interview invite', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 2 — Recruiter hires', steps: [
+            { label: 'Post a job', type: 'start' }, { label: 'Applications', type: 'screen' }, { label: 'Open candidate', type: 'action' }, { label: 'Good fit?', type: 'decision' },
+            { label: 'Schedule interview', type: 'action' }, { label: 'Message & decide', type: 'screen' }, { label: 'Hired', type: 'start' },
+          ]},
+          { t: 'userflow', title: 'Flow 3 — Administrator moderates', steps: [
+            { label: 'Offer reported', type: 'start' }, { label: 'Moderation queue', type: 'screen' }, { label: 'Review offer', type: 'action' }, { label: 'Fraudulent?', type: 'decision' },
+            { label: 'Close & notify  /  dismiss', type: 'start' },
+          ]},
+        ],
+      },
+      {
+        id: 'lofi', label: 'Low-fidelity', part: 'ux',
+        title: 'Lo-fi: structure before style.',
+        blocks: [
+          { t: 'p', html: 'Every screen started in greyscale — text as bars, icons as placeholders — so reviews focused on hierarchy and navigation, not colour. 57 screens were drawn for sprints 1 to 10.' },
+          { t: 'fig', src: A('wk-lofi-candidate.png'), title: 'Candidate', cap: 'welcome, job list, job detail, apply, recommendations' },
+          { t: 'fig', src: A('wk-lofi-recruiter.png'), title: 'Recruiter', cap: 'post a job, my jobs, applications, candidate file, dashboard' },
+          { t: 'fig', src: A('wk-lofi-admin.png'), title: 'Administrator & shared', cap: 'sign in, messages, moderation, badges, statistics' },
+          { t: 'h3', text: 'Wireframe user flow' },
+          { t: 'fig', src: A('wk-flow-wireframe.png'), title: 'Candidate applies', cap: 'browse → open → apply → track → interview invite' },
+        ],
+      },
+      {
+        id: 'system', label: 'Design system', part: 'ux',
+        title: 'Calm blue for trust, one accent per meaning.',
+        blocks: [
+          { t: 'swatches', items: [
+            { hex: '#0052CC', fg: '#fff', title: 'Trust blue', text: 'Primary actions, links, active navigation' },
+            { hex: '#172B4D', fg: '#fff', title: 'Navy', text: 'Titles and strong text' },
+            { hex: '#00875A', fg: '#fff', title: 'Green', text: 'Salary, success, “hired”' },
+            { hex: '#FF8B00', fg: '#fff', title: 'Orange', text: 'Interviews and warnings' },
+            { hex: '#DE350B', fg: '#fff', title: 'Red', text: 'Errors, rejection, destructive actions' },
+            { hex: '#5243AA', fg: '#fff', title: 'Purple', text: 'Reserved for AI content only' },
+          ]},
+          { t: 'type', big: 'Trouvez l’emploi qui vous correspond', mid: 'Inter — Title 24/800 · Section 17/700 · Body 15/400 · Label 12/600', note: 'One typeface across French and Arabic layouts; hierarchy comes from size and weight. Buttons 50 px high with 10 px radius, cards 14 px radius with a 1 px border.' },
+          { t: 'gal', items: [
+            { src: A('wk-ds-colors.jpg'), title: 'Colour tokens', cap: 'same values as the Flutter theme' },
+            { src: A('wk-ds-type.jpg'), title: 'Typography scale' },
+            { src: A('wk-ds-cards.jpg'), title: 'Cards & lists', cap: 'job card, status chips, list items' },
+            { src: A('wk-ds-ai.jpg'), title: 'Navigation, AI & feedback', cap: 'AI tag, match badge, notifications' },
+          ]},
+        ],
+      },
+      {
+        id: 'hifi', label: 'Hi-fi screen flow', part: 'ux',
+        title: 'The final screens, role by role.',
+        blocks: [
+          { t: 'screenflow', title: 'Candidate', items: [
+            { src: A('wk-hf-09-01.jpg'), title: 'Onboarding' }, { src: A('wk-hf-01-03.jpg'), title: 'Sign in' }, { src: A('wk-hf-05-01.jpg'), title: 'Recommended for you' },
+            { src: A('wk-hf-03-02.jpg'), title: 'Search & filters' }, { src: A('wk-hf-03-03.jpg'), title: 'Job detail' }, { src: A('wk-hf-06-03.jpg'), title: 'Apply with AI letter' },
+            { src: A('wk-hf-04-02.jpg'), title: 'My applications' }, { src: A('wk-hf-07-02.jpg'), title: 'Interview invite' }, { src: A('wk-hf-09-07.jpg'), title: 'Jobs on a map' },
+          ]},
+          { t: 'screenflow', title: 'Recruiter', items: [
+            { src: A('wk-hf-02-05.jpg'), title: 'Company page' }, { src: A('wk-hf-03-06.jpg'), title: 'Post a job' }, { src: A('wk-hf-04-03.jpg'), title: 'Applications' },
+            { src: A('wk-hf-07-05.jpg'), title: 'Candidate & notes' }, { src: A('wk-hf-07-03.jpg'), title: 'Schedule interview' }, { src: A('wk-hf-08-01.jpg'), title: 'CV library' }, { src: A('wk-hf-10-01.jpg'), title: 'Dashboard' },
+          ]},
+          { t: 'screenflow', title: 'Administrator', items: [
+            { src: A('wk-hf-08-05.jpg'), title: 'Moderation' }, { src: A('wk-hf-10-04.jpg'), title: 'Company badges' }, { src: A('wk-hf-10-02.jpg'), title: 'Platform stats' },
+          ]},
+          { t: 'h3', text: 'Hi-fi user flow' },
+          { t: 'fig', src: A('wk-flow-hifi.jpg'), title: 'Recruiter hires', cap: 'post a job → sort → candidate file → interview → results' },
+        ],
+      },
+
+      /* ---------------- PART 2 — DEVELOPMENT ---------------- */
+      {
+        id: 'dev-problems', label: 'Dev problems & solutions', part: 'full',
+        title: 'Main development problem: a secure, real-time, two-sided app — on a free plan, in ten sprints.',
+        blocks: [
+          { t: 'quote', text: '“How do we deliver candidate, recruiter and admin apps that share live data safely, without paid cloud services, in ten two-person sprints?”' },
+          { t: 'ch', labels: ['Sub-problem', 'Sub-solution'], items: [
+            { a: 'No file storage on the free Firebase plan', ad: 'The Spark plan has no Cloud Storage, yet candidates must upload CVs and photos.', b: 'Files stored as Firestore chunks', bd: 'CVs (5 MB max) and images are split into chunks in Firestore, with an owner and a list of allowed readers checked by security rules.' },
+            { a: 'Three roles, one database', ad: 'A candidate must never read another candidate’s file; a recruiter only sees their own applications.', b: 'Role-aware security rules', bd: 'Firestore rules check the role, the owner, the allowed fields and the allowed status changes — e.g. a candidate can withdraw but never accept.' },
+            { a: 'Real time without Cloud Functions', ad: 'Statuses, messages and notifications must appear instantly, with no server code.', b: 'Firestore streams + client-written events', bd: 'Every screen listens to live queries; each action writes a notification document that rules only let the author create.' },
+            { a: 'Recruiting is a team job', ad: 'Data was keyed to one recruiter account per company.', b: 'Members and email invitations', bd: 'A members sub-collection and a memberOf() rule let a whole team share offers, applications, notes and messages.' },
+            { a: 'Features that usually cost money', ad: 'Maps need geocoding, PDFs need a server, sign-in needs providers.', b: 'Do it on the device', bd: 'City coordinates table + OpenStreetMap, PDF CV generated in Dart, Google sign-in through Firebase Auth.' },
+          ]},
+        ],
+      },
+      {
+        id: 'architecture', label: 'Architecture', part: 'full',
+        title: 'A Flutter client talking directly to Firebase.',
+        blocks: [
+          { t: 'flow', items: [
+            { title: 'Flutter app', text: 'Screens per role, Material 3, French + Arabic RTL' },
+            { title: 'Services', text: 'Auth, Db, Storage, Push, AI, PDF' },
+            { title: 'Firebase Auth', text: 'Email + Google, email verification' },
+            { title: 'Cloud Firestore', text: 'Live data, files as chunks, notifications' },
+            { title: 'Security rules', text: 'Roles, owners, fields and status transitions' },
+          ]},
+          { t: 'table', head: ['Collection', 'Holds', 'Who can write'], rows: [
+            ['users / candidates / companies', 'Role, profile, company page, verified badge', 'Owner (badge: admin only)'],
+            ['jobs', 'Offers, status, counters, screening questions', 'Company members'],
+            ['applications', 'Snapshot of the profile, status history, interview', 'Candidate creates; recruiter changes status'],
+            ['conversations / messages', 'Candidate ↔ company chat', 'The two sides only'],
+            ['notifications', 'In-app notification centre', 'Author of the action; reader marks read'],
+            ['reports · admins', 'Reported offers, administrator list', 'Candidates report; admins resolve'],
+          ]},
+          { t: 'chips', items: ['Flutter', 'Dart', 'Material 3', 'Firebase Auth', 'Cloud Firestore', 'Security rules', 'Firebase Messaging', 'App Check', 'google_sign_in', 'flutter_map', 'pdf', 'Jira', 'Git'] },
+        ],
+      },
+      {
+        id: 'scrum', label: 'Scrum delivery', part: 'full',
+        title: 'Ten sprints, tracked in Jira.',
+        blocks: [
+          { t: 'p', html: 'The project ran in Scrum with two people. User stories were estimated in story points, burn-up charts kept each sprint under its ideal line, and the team’s Jira velocity report averaged <strong>23.5 points per sprint</strong>.' },
+          { t: 'table', head: ['Sprint', 'Goal'], rows: [
+            ['1', 'Accounts: sign-up with role, sign-in, password reset, email verification, account deletion'],
+            ['2', 'Profiles: candidate profile, experiences, skills, CV upload; company page'],
+            ['3', 'Offers: publish and manage jobs; search, filters, favourites, job detail'],
+            ['4', 'Applications: apply, track status, recruiter pipeline, decisions with message'],
+            ['5', 'AI recommendations, search preferences, job alerts, notification centre, withdraw'],
+            ['6', 'AI assistant, AI cover letter, AI guardrails, report an offer'],
+            ['7', 'Messaging, interviews, screening questions, private notes, notification settings'],
+            ['8', 'CV library, profile visibility, recruiting team, verified badge, moderation'],
+            ['9', 'Onboarding, Google sign-in, Arabic RTL, PDF CV, map, sharing'],
+            ['10', 'Dashboards, duplicate offer, admin statistics, release preparation'],
+          ]},
+          { t: 'out', items: [
+            { b: '10', s: 'sprints, from accounts to production' },
+            { b: '57', s: 'screens designed for 3 roles' },
+            { b: '23.5', s: 'average story points per sprint' },
+          ]},
+        ],
+      },
+      {
+        id: 'dev-showcase', label: 'Built features', part: 'full',
+        title: 'Features that look simple and weren’t.',
+        blocks: [
+          { t: 'fig', src: A('wk-hifi-dev.jpg'), title: 'Shipped in sprints 8–10', cap: 'Arabic right-to-left layout, jobs on a map, PDF CV, recruiting team' },
+          { t: 'cards', cols: 2, items: [
+            { ic: 'globe', title: 'Arabic in one tap', text: 'The locale switches live; Flutter mirrors every layout right-to-left, and the main texts are translated.' },
+            { ic: 'lock', title: 'Rules tested like code', text: 'Each new collection shipped with its security rule: who reads, who writes, which fields, which transitions.' },
+            { ic: 'check', title: 'Pure-Dart unit tests', text: 'Search, match scoring, data masking and model parsing are plain Dart, tested without a device.' },
+            { ic: 'chart', title: 'Counting without downloading', text: 'Admin statistics use Firestore aggregation queries, so no documents are downloaded to count them.' },
+          ]},
+        ],
+      },
+
+      /* ---------------- PART 3 — AI ---------------- */
+      {
+        id: 'ai-problems', label: 'AI problems & solutions', part: 'ai',
+        title: 'Main AI problem: candidates can’t tell which offers fit them — and writing applications is hard.',
+        blocks: [
+          { t: 'quote', text: '“How can AI rank offers for each profile and help candidates apply, without inventing jobs, leaking personal data or creating a bill?”' },
+          { t: 'ch', labels: ['Sub-problem', 'Sub-solution'], items: [
+            { a: 'Language models invent things', ad: 'An assistant could “recommend” offers that do not exist.', b: 'Grounded with function calling', bd: 'Gemini can only answer about jobs by calling searchJobs and jobDetails, which read the real offers in Firestore.' },
+            { a: 'Free text is hard to use in an interface', ad: 'A score hidden in a paragraph can’t be shown as a badge.', b: 'Structured output with a JSON schema', bd: 'Match scoring forces a JSON response: job id, score 0–100 and a reason of at most 12 words.' },
+            { a: 'Personal data must not leave the phone', ad: 'Users may type a phone number, ID card or bank details.', b: 'Masking before every call', bd: 'Emails, phone numbers, ID-card numbers, bank and card numbers are replaced by placeholders; the profile is sent without email or phone.' },
+            { a: 'Abuse and cost', ad: 'An open AI endpoint can be spammed and burn the quota.', b: 'App Check + a daily quota', bd: 'Calls carry an App Check token, and a Firestore counter guarded by rules limits each user to 30 assistant messages a day.' },
+            { a: 'AI is not always available', ad: 'No network, quota reached or a rejected token must not break the app.', b: 'A local fallback score', bd: 'A deterministic Dart score (skills, city, experience, title, preferences) takes over, so recommendations always appear.' },
+            { a: 'Users must know what is AI', ad: 'Generated text presented as fact erodes trust.', b: 'Label and explain', bd: 'Purple is reserved for AI: a “Generated by AI” tag, a reason under every score, and an editable draft letter.' },
+          ]},
+        ],
+      },
+      {
+        id: 'ai-tech', label: 'AI technology', part: 'ai',
+        title: 'Gemini, called from the app through Firebase AI Logic.',
+        blocks: [
+          { t: 'p', html: 'The app uses <strong>Firebase AI Logic</strong> (the <code>firebase_ai</code> Flutter package) to call <strong>Google Gemini</strong> through the Gemini Developer API — no API key in the app and no back-end to run, which keeps it compatible with the free Firebase plan. Requests are protected by <strong>Firebase App Check</strong> (Play Integrity in release, a debug provider in development).' },
+          { t: 'cards', cols: 3, items: [
+            { ic: 'chart', title: 'Match scoring', text: 'The 12 most promising offers (pre-ranked locally) are scored in one request with a JSON schema; results are cached for 3 days in Firestore.' },
+            { ic: 'chat', title: 'Job-search assistant', text: 'A chat session with automatic function calling: Gemini decides when to call searchJobs or jobDetails, then answers in French or Arabic.' },
+            { ic: 'send', title: 'Cover-letter draft', text: 'A system instruction limits the letter to 180 words and forbids inventing degrees, experience or numbers.' },
+          ]},
+          { t: 'flow', items: [
+            { title: 'Profile + offers', text: 'Profile without email or phone; public offer data only' },
+            { title: 'Local pre-ranking', text: 'Dart score picks the 12 best candidates for AI' },
+            { title: 'Gemini', text: 'JSON-schema scores, or tool calls into Firestore' },
+            { title: 'Guardrails', text: 'Masking, safety filters, App Check, daily quota' },
+            { title: 'Interface', text: 'Match badge, reason, AI tag — or local fallback' },
+          ]},
+          { t: 'fig', src: A('wk-hifi-ai.jpg'), title: 'The AI features', cap: 'match scores, assistant, natural-language search and the AI cover letter' },
+          { t: 'chips', items: ['Google Gemini', 'Firebase AI Logic', 'Function calling', 'Structured output (JSON schema)', 'System instructions', 'Safety settings', 'Firebase App Check', 'PII masking', 'Firestore cache'] },
+        ],
+      },
+      {
+        id: 'outcome', label: 'Outcome',
+        title: 'Running on a real phone, ready for testing.',
+        blocks: [
+          { t: 'out', items: [
+            { b: '3 roles', s: 'candidate, recruiter and administrator in one Flutter app' },
+            { b: '3 AI features', s: 'match scores, assistant, cover letter — all with guardrails' },
+            { b: '0 servers', s: 'Firebase and Gemini on the free plan, no back-end to maintain' },
+          ]},
+          { t: 'h3', text: 'Next steps' },
+          { t: 'cards', cols: 3, items: [
+            { title: 'Usability testing', text: 'Test applying and recruiting with real graduates and small companies.' },
+            { title: 'Measure the AI', text: 'Compare AI scores with recruiters’ decisions and tune the reasons.' },
+            { title: 'Play Store release', text: 'Enforce App Check and move push notifications to Cloud Functions.' },
+          ]},
+        ],
+      },
+    ],
+  },
+
   /* ============================ FASHIONFLOW ============================ */
   {
     id: 'fashionflow',
