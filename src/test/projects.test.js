@@ -21,11 +21,11 @@ function assetPaths(value, found = new Set()) {
 const blocksOf = (p) => p.chapters.flatMap((c) => c.blocks);
 
 describe('portfolio projects', () => {
-  test('there are six case studies with unique ids', () => {
+  test('there are seven case studies with unique ids', () => {
     const ids = projects.map((p) => p.id);
-    expect(ids).toHaveLength(6);
+    expect(ids).toHaveLength(7);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toEqual(expect.arrayContaining(['racetimer', 'fashionflow', 'safesurf', 'notaflow', 'gst', 'brainstrada']));
+    expect(ids).toEqual(expect.arrayContaining(['racetimer', 'fashionflow', 'safesurf', 'notaflow', 'gst', 'brainstrada', 'walkhadmaa']));
   });
 
   test.each(projects.map((p) => [p.id, p]))('%s has the fields its page and card need', (_, p) => {
@@ -58,6 +58,33 @@ describe('portfolio projects', () => {
     const sources = projects.flatMap(blocksOf).filter((b) => b.t === 'sources').flatMap((b) => b.items);
     expect(sources.length).toBeGreaterThan(0);
     sources.forEach((s) => expect(JSON.stringify(s)).toMatch(/https:\/\//));
+  });
+});
+
+describe('walkhadmaa', () => {
+  const p = projects.find((x) => x.id === 'walkhadmaa');
+
+  test('sits in the three categories, with a part for each', () => {
+    expect(p.cats).toEqual(expect.arrayContaining(['ux', 'full', 'ai']));
+    for (const k of ['ux', 'full', 'ai']) {
+      expect(p.parts[k].label).toBeTruthy();
+      expect(p.chapters.some((c) => c.part === k)).toBe(true);
+    }
+  });
+
+  test('every part states its sub-problems with their sub-solutions', () => {
+    for (const k of ['ux', 'full', 'ai']) {
+      const ch = p.chapters.filter((c) => c.part === k).flatMap((c) => c.blocks).find((b) => b.t === 'ch');
+      expect(ch, k).toBeTruthy();
+      expect(ch.labels).toEqual(['Sub-problem', 'Sub-solution']);
+      expect(ch.items.length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  test('shows a demo video, lo-fi, user flows, site map and hi-fi', () => {
+    const types = p.chapters.flatMap((c) => c.blocks).map((b) => b.t);
+    expect(p.cover.video).toMatch(/\.mp4$/);
+    for (const t of ['sitemap', 'userflow', 'screenflow', 'personas', 'stats']) expect(types).toContain(t);
   });
 });
 
