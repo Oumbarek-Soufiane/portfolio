@@ -21,11 +21,11 @@ function assetPaths(value, found = new Set()) {
 const blocksOf = (p) => p.chapters.flatMap((c) => c.blocks);
 
 describe('portfolio projects', () => {
-  test('there are seven case studies with unique ids', () => {
+  test('there are nine case studies with unique ids', () => {
     const ids = projects.map((p) => p.id);
-    expect(ids).toHaveLength(7);
+    expect(ids).toHaveLength(9);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(ids).toEqual(expect.arrayContaining(['racetimer', 'fashionflow', 'safesurf', 'notaflow', 'gst', 'brainstrada', 'walkhadmaa']));
+    expect(ids).toEqual(expect.arrayContaining(['racetimer', 'fashionflow', 'safesurf', 'notaflow', 'gst', 'brainstrada', 'walkhadmaa', 'goldenhour', 'googlemotion']));
   });
 
   test.each(projects.map((p) => [p.id, p]))('%s has the fields its page and card need', (_, p) => {

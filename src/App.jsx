@@ -124,16 +124,18 @@ function Skills() {
   );
 }
 
-const FILTERS = [['all', 'All'], ['full', 'Full-stack'], ['ux', 'UX/UI design'], ['ai', 'AI'], ['design', 'Graphic design']];
-const WORK_ORDER = ['racetimer', 'walkhadmaa', 'safesurf', 'fashionflow', 'gst', 'brainstrada', 'notaflow'];
+const FILTERS = [['all', 'All'], ['full', 'Full-stack'], ['ux', 'UX/UI design'], ['ai', 'AI'], ['design', 'Graphic & motion']];
+const WORK_ORDER = ['racetimer', 'walkhadmaa', 'safesurf', 'goldenhour', 'fashionflow', 'gst', 'googlemotion', 'brainstrada', 'notaflow'];
 const WORK_META = {
   racetimer: { kind: 'Desktop app · FinishLynx', ctx: 'Internship · 2026' },
   walkhadmaa: { kind: 'Mobile app · Flutter · AI', ctx: 'Academic project · 2026' },
   safesurf: { kind: 'AI · Chrome extension', ctx: 'Hackathon · 2026' },
+  goldenhour: { kind: 'AI agents · Healthcare', ctx: 'Devpost hackathon · 2026' },
   fashionflow: { kind: 'Full-stack · E-commerce', ctx: 'Project · 2026' },
   gst: { kind: 'Branding · Logo', ctx: 'Graphic design' },
+  googlemotion: { kind: 'Motion design · After Effects', ctx: 'Personal study' },
   brainstrada: { kind: 'UX/UI · E-learning', ctx: 'Redesign · design system' },
-  notaflow: { kind: 'UX/UI · Social music · AI', ctx: 'Figma prototype' },
+  notaflow: { kind: 'UX/UI · Social music · AI', ctx: 'Final class project · Figma' },
 };
 function Works() {
   const [f, setF] = useState('all');

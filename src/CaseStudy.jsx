@@ -239,9 +239,12 @@ export default function CaseStudy({ p, go, onZoom, focus }) {
           <span className="kicker">{p.kicker}</span>
           <h1>{p.h1.map((part, i) => (i % 2 ? <span className="ac" key={i}>{part}</span> : part))}</h1>
           <p className="lead" dangerouslySetInnerHTML={{ __html: p.lead }} />
-          <div className="meta">{p.meta.map(([k, v]) => <div key={k}><small>{k}</small><b>{v}</b></div>)}</div>
+          <div className="meta">{p.meta.map(([k, v]) => <div key={k}><small>{k}</small>{v.startsWith('<a ') ? <b dangerouslySetInnerHTML={{ __html: v }} /> : <b>{v}</b>}</div>)}</div>
+          {p.video && <a className="btn ghost yt-link" href={p.video} target="_blank" rel="noopener">Watch the demo on YouTube <Icon name="arrow" /></a>}
           <div className="cover">
-            {p.cover.video
+            {p.cover.youtube
+              ? <iframe className="yt" src={`https://www.youtube-nocookie.com/embed/${p.cover.youtube}?rel=0`} title={`${p.title} — demo video`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
+              : p.cover.video
               ? <video src={p.cover.video} poster={p.cover.poster} muted loop playsInline autoPlay controls preload="metadata" />
               : <img src={p.cover.img} alt={p.title} onClick={() => onZoom(p.cover.img)} />}
           </div>

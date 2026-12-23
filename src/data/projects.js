@@ -311,6 +311,12 @@ export const projects = [
             { b: '5 screens', s: 'Controlled from one operator interface' },
             { b: 'UX + Code + Network', s: 'Designed and engineered end to end' },
           ]},
+          { t: 'h3', text: 'Tested with the people who run it' },
+          { t: 'cards', cols: 3, items: [
+            { title: '3 design iterations', text: 'The interface was redesigned three times based on feedback from the Racetimer team.' },
+            { title: 'Easy without technical skills', text: 'Racetimer staff used the app and found it easy to operate, even without a technical background.' },
+            { title: '~10 categories, 0 downtime', text: 'On race day it showed results for about ten categories instantly, with no breakdown.' },
+          ]},
           { t: 'p', html: 'This project combined UX/UI design, software development and network engineering into one real-time broadcasting tool. The tests validated the solution and showed the value of this architecture for sporting events.' },
         ],
       },
@@ -640,16 +646,18 @@ export const projects = [
       },
       {
         id: 'outcome', label: 'Outcome',
-        title: 'Running on a real phone, ready for testing.',
+        title: 'Running on a real phone, tested with candidates.',
         blocks: [
           { t: 'out', items: [
             { b: '3 roles', s: 'candidate, recruiter and administrator in one Flutter app' },
             { b: '3 AI features', s: 'match scores, assistant, cover letter — all with guardrails' },
             { b: '0 servers', s: 'Firebase and Gemini on the free plan, no back-end to maintain' },
           ]},
+          { t: 'h3', text: 'User testing' },
+          { t: 'p', html: 'The prototype was tested with <strong>5 job candidates</strong>, who gave positive feedback on the application flow.' },
           { t: 'h3', text: 'Next steps' },
           { t: 'cards', cols: 3, items: [
-            { title: 'Usability testing', text: 'Test applying and recruiting with real graduates and small companies.' },
+            { title: 'Test the recruiter side', text: 'Run the same test with small-company recruiters.' },
             { title: 'Measure the AI', text: 'Compare AI scores with recruiters’ decisions and tune the reasons.' },
             { title: 'Play Store release', text: 'Enforce App Check and move push notifications to Cloud Functions.' },
           ]},
@@ -920,7 +928,8 @@ export const projects = [
       ['Stack', 'Chrome Extension · JavaScript · Multimodal AI vision'],
       ['Users', 'Parents and children aged 8–13'],
     ],
-    cover: { video: A('safesurf-demo.mp4'), poster: A('ss-blocked.jpg') },
+    cover: { youtube: '37pTBn7pAAw', poster: A('ss-blocked.jpg') },
+    video: 'https://www.youtube.com/watch?v=37pTBn7pAAw',
     chapters: [
       {
         id: 'research', label: 'Research',
@@ -1154,6 +1163,99 @@ export const projects = [
             { title: 'Per-child profiles', text: 'Different sensitivity levels by age.' },
             { title: 'Privacy', text: 'Explore on-device models so images never leave the browser.' },
             { title: 'Usability testing', text: 'Test the popup with parents and the blocked state with children.' },
+          ]},
+        ],
+      },
+    ],
+  },
+
+  /* ============================ GOLDENHOUR AI ============================ */
+  {
+    id: 'goldenhour',
+    title: 'GoldenHour AI',
+    card: 'Multi-agent triage for time-critical emergencies',
+    summary: 'A healthcare AI agent built for the Prompt Opinion “Agents Assemble” hackathon on Devpost: it reads patients’ FHIR records, counts down each patient’s golden-hour window, ranks the emergency queue and matches patients to free beds.',
+    tag: 'AI · Agents · Healthcare',
+    cats: ['ai', 'full'],
+    thumb: { img: A('goldenhour.jpg') },
+    kicker: 'Case study · AI agents · Devpost hackathon',
+    h1: ['GoldenHour AI — helping emergency teams ', 'beat the clock', ' when every minute counts'],
+    lead: 'Built for the <strong>Agents Assemble: The Healthcare AI Endgame</strong> hackathon by Prompt Opinion on Devpost (2026). GoldenHour AI is an agent that plugs into the Prompt Opinion platform, reads patients’ <strong>FHIR R4</strong> records and tells the care team who needs treatment first, how many minutes are left in each golden-hour window, and which bed is free.',
+    meta: [
+      ['Role', 'AI / Software Engineer'],
+      ['Event', 'Prompt Opinion hackathon · Devpost · 2026'],
+      ['Stack', 'TypeScript · Google ADK · A2A · FHIR R4 · Gemini'],
+      ['Code', '<a href="https://github.com/Oumbarek-Soufiane/GoldenHour-AI-hackathon" target="_blank" rel="noopener">GitHub repository</a>'],
+    ],
+    cover: { youtube: 'oFU3HVjDvcs', poster: A('goldenhour.jpg') },
+    video: 'https://www.youtube.com/watch?v=oFU3HVjDvcs',
+    chapters: [
+      {
+        id: 'problem', label: 'Problem',
+        title: 'In an emergency, the clock decides.',
+        blocks: [
+          { t: 'p', html: 'For conditions like heart attack, stroke and sepsis, treatment works best inside a short window — the <strong>golden hour</strong>. When the emergency department is full, staff have to track every patient’s window, watch their vitals and find a free bed at the same time.' },
+          { t: 'quote', text: '“Which patient must be treated first, how much time is left, and where can they go — right now?”' },
+        ],
+      },
+      {
+        id: 'windows', label: 'Golden-hour windows',
+        title: 'Each condition has its own countdown.',
+        blocks: [
+          { t: 'table', head: ['Condition', 'Window coded in the agent', 'Intervention'], rows: [
+            ['Heart attack (STEMI)', '90 minutes', 'Door-to-balloon PCI'],
+            ['Ischemic stroke', '270 minutes', 'tPA thrombolysis eligibility'],
+            ['Sepsis', '60 minutes', 'Antibiotics + fluid resuscitation bundle'],
+          ]},
+          { t: 'p', html: 'From the time of onset or arrival, the agent returns the minutes left, the share of the window already used and the required intervention.' },
+        ],
+      },
+      {
+        id: 'agent', label: 'How it works',
+        title: 'One question in, a ranked answer out.',
+        blocks: [
+          { t: 'flow', items: [
+            { title: 'Prompt Opinion', text: 'The clinician asks a question in the platform' },
+            { title: 'A2A request', text: 'FHIR credentials travel in message metadata, never in the prompt' },
+            { title: 'Orchestrator', text: 'Routes the question to the healthcare agent' },
+            { title: 'Healthcare agent', text: 'Calls tools on the patient’s FHIR R4 record' },
+            { title: 'Answer', text: 'Priority, time left, next action, free bed' },
+          ]},
+          { t: 'p', html: 'The project starts from Prompt Opinion’s TypeScript agent starter (Google ADK, A2A protocol, FHIR context hook). On top of it I added the golden-hour logic as new tools for the healthcare agent.' },
+        ],
+      },
+      {
+        id: 'tools', label: 'Agent tools',
+        title: 'Eight tools added for triage.',
+        blocks: [
+          { t: 'cards', cols: 2, items: [
+            { title: 'Priority score', text: 'Classifies each patient into a triage tier from their conditions.' },
+            { title: 'Golden-hour status', text: 'Minutes left, urgency level and required intervention.' },
+            { title: 'Deterioration trend', text: 'Reads recent vitals to spot a patient getting worse.' },
+            { title: 'Care gaps', text: 'Flags missing orders or follow-ups in the record.' },
+            { title: 'Multi-patient queue', text: 'Ranks several patients by priority and time left.' },
+            { title: 'Triage summary', text: 'A short handoff summary for the care team.' },
+            { title: 'Available rooms', text: 'Finds free beds and their care tier in the FHIR data.' },
+            { title: 'Crisis insights', text: 'Automates clinical handoffs during staff shortages.' },
+          ]},
+        ],
+      },
+      {
+        id: 'data', label: 'Test data',
+        title: 'A realistic emergency department in FHIR.',
+        blocks: [
+          { t: 'p', html: 'To demo the agent I wrote a FHIR transaction bundle with <strong>6 patients</strong> (stroke, heart attack, sepsis and less urgent cases), their conditions and medication orders, and <strong>6 rooms</strong> from resuscitation bays (tier 1) to a fast-track chair (tier 4).' },
+          { t: 'chips', items: ['TypeScript', 'Node.js', 'Google ADK', 'A2A protocol', 'FHIR R4', 'Gemini', 'Docker', 'Google Cloud Run'] },
+        ],
+      },
+      {
+        id: 'outcome', label: 'Outcome',
+        title: 'Submitted with a recorded demo.',
+        blocks: [
+          { t: 'out', items: [
+            { b: '3 conditions', s: 'With their own golden-hour countdown' },
+            { b: '8 tools', s: 'Added to the healthcare agent' },
+            { b: '0 credentials', s: 'In the prompt: FHIR access stays in metadata' },
           ]},
         ],
       },
@@ -1484,6 +1586,60 @@ export const projects = [
             { b: 'NOTA AI', s: 'Live now · top singers · most-listened' },
             { b: '12+ screens', s: 'Designed and prototyped in Figma' },
           ]},
+          { t: 'h3', text: 'Tested in class' },
+          { t: 'p', html: 'NotaFlow was my final UX/UI class project. Classmates who use Spotify every day tested the prototype and gave positive feedback, and the teacher praised the project.' },
+        ],
+      },
+    ],
+  },
+
+  /* ============================ GOOGLE LOGO MOTION ============================ */
+  {
+    id: 'googlemotion',
+    title: 'Google Logo Reveal',
+    card: 'Motion design study in After Effects',
+    summary: 'A 10-second logo animation: light sweeps around a dark “G”, the shape fills with a gradient and resolves into the Google colours. Personal motion study, not affiliated with Google.',
+    tag: 'Motion design · After Effects',
+    cats: ['design'],
+    thumb: { video: A('google-motion.mp4'), poster: A('google-motion.jpg') },
+    kicker: 'Case study · Motion design · Logo animation',
+    h1: ['Google logo reveal — ', 'motion design', ' in After Effects'],
+    lead: 'A short logo reveal I animated in <strong>Adobe After Effects</strong> to practise brand motion: light, rhythm and a clean landing on the final logo. <em>Personal study — not affiliated with or endorsed by Google.</em>',
+    meta: [
+      ['Role', 'Motion Designer'],
+      ['Tool', 'Adobe After Effects'],
+      ['Format', '1920 × 1080 · 25 fps · 10 s'],
+      ['Type', 'Personal motion study'],
+    ],
+    cover: { video: A('google-motion-demo.mp4'), poster: A('google-motion.jpg') },
+    chapters: [
+      {
+        id: 'story', label: 'Story',
+        title: 'From darkness to colour in 10 seconds.',
+        blocks: [
+          { t: 'flow', items: [
+            { title: 'Light sweep', text: 'Light runs along the edge of a dark “G” silhouette' },
+            { title: 'Gradient fill', text: 'The shape fills with a soft multicolour gradient' },
+            { title: 'Brand colours', text: 'It settles into the four Google colours' },
+            { title: 'Landing', text: 'The logo holds with its label, ready to cut' },
+          ]},
+          { t: 'gal', items: [
+            { src: A('gm-sweep.jpg'), title: 'Light sweep', cap: 'edge light on the dark silhouette' },
+            { src: A('gm-gradient.jpg'), title: 'Gradient fill', cap: 'colour enters the shape' },
+            { src: A('google-motion.jpg'), title: 'Final frame', cap: 'brand colours and label' },
+          ]},
+        ],
+      },
+      {
+        id: 'technique', label: 'Technique',
+        title: 'Built with light, blur and layer styles.',
+        blocks: [
+          { t: 'cards', cols: 3, items: [
+            { title: 'CC Light Sweep', text: 'Animated light passes create the reveal around the logo.' },
+            { title: 'CC Radial Fast Blur', text: 'Light rays and motion energy coming out of the shape.' },
+            { title: 'Layer styles & 3D', text: 'Glows, gradient fill and camera moves for depth; time remapping for rhythm.' },
+          ]},
+          { t: 'chips', items: ['After Effects', 'Keyframes & easing', 'CC Light Sweep', 'CC Radial Fast Blur', 'Layer styles', 'Time remapping', '3D camera'] },
         ],
       },
     ],
