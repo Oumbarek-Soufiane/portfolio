@@ -335,7 +335,11 @@ function useCopyProtection() {
       if (!e.metaKey || !e.shiftKey) setTimeout(unshield, 1200);
     };
     const vis = () => (document.hidden ? shield() : setTimeout(unshield, 300));
-    const blurWin = () => shield();
+    // Clicking into an embedded player (YouTube iframe) also fires window blur: don't hide the page then.
+    const blurWin = () => setTimeout(() => {
+      if (document.activeElement && document.activeElement.tagName === 'IFRAME') return;
+      shield();
+    }, 0);
     const focusWin = () => setTimeout(unshield, 300);
     document.addEventListener('keydown', shot, true);
     document.addEventListener('keyup', shotUp, true);

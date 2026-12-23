@@ -147,10 +147,24 @@ describe('copy protection', () => {
     vi.useFakeTimers();
     render(<App />);
     fireEvent.blur(window);
+    act(() => vi.advanceTimersByTime(0));
     expect(document.documentElement).toHaveClass('shield');
     fireEvent.focus(window);
     act(() => vi.advanceTimersByTime(500));
     expect(document.documentElement).not.toHaveClass('shield');
+    vi.useRealTimers();
+  });
+
+  test('clicking into an embedded video player does not blur the page', () => {
+    vi.useFakeTimers();
+    render(<App />);
+    const frame = document.createElement('iframe');
+    document.body.appendChild(frame);
+    frame.focus();
+    fireEvent.blur(window);
+    act(() => vi.advanceTimersByTime(0));
+    expect(document.documentElement).not.toHaveClass('shield');
+    frame.remove();
     vi.useRealTimers();
   });
 });
