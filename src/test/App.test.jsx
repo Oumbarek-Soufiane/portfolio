@@ -168,3 +168,25 @@ describe('copy protection', () => {
     vi.useRealTimers();
   });
 });
+
+describe('works order', () => {
+  const mm = (mobile) => vi.spyOn(window, 'matchMedia').mockImplementation((q) => ({
+    matches: mobile && q.includes('max-width: 640px'), media: q, onchange: null,
+    addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {}, dispatchEvent: () => false,
+  }));
+  const firstCard = () => document.querySelector('#works .work h3').textContent;
+
+  test('leads with WalKhadmaa on phones', () => {
+    mm(true);
+    window.location.hash = '#works';
+    render(<App />);
+    expect(firstCard()).toBe('WalKhadmaa');
+  });
+
+  test('keeps RaceTimer first on larger screens', () => {
+    mm(false);
+    window.location.hash = '#works';
+    render(<App />);
+    expect(firstCard()).toMatch(/RaceTimer/);
+  });
+});

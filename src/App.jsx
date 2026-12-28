@@ -24,6 +24,21 @@ function useHashRoute() {
 }
 const go = (r) => { location.hash = r; };
 
+/* true on phones: used to lead the Works grid with the mobile app case study */
+const MOBILE_Q = '(max-width: 640px)';
+function useIsMobile() {
+  const get = () => typeof matchMedia === 'function' && matchMedia(MOBILE_Q).matches;
+  const [m, setM] = useState(get);
+  useEffect(() => {
+    if (typeof matchMedia !== 'function') return;
+    const mq = matchMedia(MOBILE_Q);
+    const on = () => setM(mq.matches);
+    mq.addEventListener ? mq.addEventListener('change', on) : mq.addListener(on);
+    return () => (mq.removeEventListener ? mq.removeEventListener('change', on) : mq.removeListener(on));
+  }, []);
+  return m;
+}
+
 function useTheme() {
   const [theme, setTheme] = useState(() => {
     try { const s = localStorage.getItem('theme'); if (s) return s; } catch { /* storage or clipboard unavailable */ }
@@ -64,7 +79,7 @@ function Home() {
           <div className="blob-wrap"><div className="blob"><img src="assets/portrait.jpg" alt="Soufiane Oumbarek" /></div></div>
         </div>
         <div className="hstats">
-          <div><b>6</b><span>Case studies</span></div>
+          <div><b>{WORK_ORDER.length}</b><span>Case studies</span></div>
           <div><b>Live</b><span>9th Rabat Int’l Marathon</span></div>
           <div><b>DeepMind</b><span>Hackathon presenter</span></div>
           <div><b>Google</b><span>UX Design Certificate</span></div>
@@ -137,9 +152,13 @@ const WORK_META = {
   brainstrada: { kind: 'UX/UI · E-learning', ctx: 'Redesign · design system' },
   notaflow: { kind: 'UX/UI · Social music · AI', ctx: 'Final class project · Figma' },
 };
+// On phones, visitors see the mobile app first.
+const MOBILE_FIRST = 'walkhadmaa';
 function Works() {
   const [f, setF] = useState('all');
-  const ordered = WORK_ORDER.map((id) => byId[id]).filter(Boolean);
+  const mobile = useIsMobile();
+  const order = mobile ? [MOBILE_FIRST, ...WORK_ORDER.filter((id) => id !== MOBILE_FIRST)] : WORK_ORDER;
+  const ordered = order.map((id) => byId[id]).filter(Boolean);
   const list = ordered.filter((p) => f === 'all' || p.cats.includes(f));
   return (
     <section className="page" id="works">
@@ -366,9 +385,10 @@ export default function App() {
   const [menu, setMenu] = useState(false);
   const [zoom, setZoom] = useState(null);
   const [scrolled, setScrolled] = useState(false);
+  const [showUp, setShowUp] = useState(false);
 
   useEffect(() => {
-    const on = () => setScrolled(scrollY > 10);
+    const on = () => { setScrolled(scrollY > 10); setShowUp(scrollY > 700); };
     addEventListener('scroll', on, { passive: true });
     return () => removeEventListener('scroll', on);
   }, []);
@@ -420,7 +440,7 @@ export default function App() {
         </div>
       </footer>
 
-      <button className={'up' + (scrolled ? ' show' : '')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top"><Icon name="up" /></button>
+      <button className={'up' + (showUp ? ' show' : '')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top"><Icon name="up" /></button>
       <div className={'lb' + (zoom ? ' on' : '')} onClick={() => setZoom(null)}>{zoom && <img src={zoom} alt="" onLoad={(e) => e.currentTarget.classList.toggle('tall', e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 1.6)} />}</div>
     </>
   );

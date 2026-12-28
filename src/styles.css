@@ -550,3 +550,92 @@ main p a{color:var(--accent);font-weight:500;text-decoration:underline;text-unde
 .chap .part-banner p{margin:0;color:var(--text)}
 
 .yt-link{margin-top:28px;display:inline-flex}
+
+/* ===== Phones: the first thing most visitors see ===== */
+.stack{display:flex;flex-direction:column}
+@media (max-width:640px){
+  /* Works right after the intro, before About / Skills */
+  .stack>#home{order:0}
+  .stack>#works{order:1}
+  .stack>section.page:not(#home):not(#works){order:2}
+
+  body{font-size:15px}
+  .stack section.page{padding:56px 0 8px}
+  .stack section.page#home{padding-top:96px;min-height:0}
+  section.page{padding:96px 0 24px;min-height:0}
+  .stitle{margin-bottom:26px}
+  .stitle h2{font-size:28px}
+  .stitle span{font-size:13px}
+
+  /* Hero: compact photo beside the name, text and actions within thumb reach */
+  .hero{gap:18px}
+  .blob{width:168px}
+  .blob-wrap{justify-items:start}
+  .hero h1{font-size:36px;line-height:1.2}
+  .hl{padding:0 10px}
+  .role{margin:14px 0 12px;font-size:16px;font-weight:500}
+  .role::before{display:none}
+  .hero p{font-size:14.5px;line-height:1.65;margin-bottom:22px}
+  .hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .hero .cta .btn{justify-content:center;padding:14px 12px;font-size:14.5px}
+  .social{gap:26px;justify-content:flex-start}
+  .hstats{grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+  .hstats div{padding:14px 14px 12px}
+  .hstats b{font-size:20px}
+  .hstats span{font-size:12.5px;line-height:1.4;display:block}
+
+  /* One swipeable row of filters / tabs instead of three wrapped rows */
+  .filters,.sk-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x proximity;
+    margin:0 calc(-1 * var(--gutter)) 22px;padding:2px var(--gutter) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar,.sk-tabs::-webkit-scrollbar{display:none}
+  .filters .pill,.sk-tabs .pill{flex:0 0 auto;scroll-snap-align:start;padding:9px 16px;font-size:13.5px}
+
+  /* Project cards: tighter, full summary height, no empty gaps */
+  .works{gap:18px}
+  .work-b{padding:16px 16px 16px}
+  .work h3{font-size:19px}
+  .work .sub{min-height:0;margin:2px 0 8px}
+  .work .sum{height:auto;margin-bottom:14px}
+  .work .work-f{padding-top:12px}
+  .work .go{min-height:44px}
+
+  /* About: the portrait is already in the hero */
+  .about-img{display:none}
+  .boxes{gap:8px;margin-bottom:20px}
+  .box{padding:14px 6px}
+
+  /* Skills list: compact rows */
+  .sk-panel.on{grid-template-columns:1fr;gap:10px}
+  .sk{padding:12px 14px}
+
+  /* Timeline and contact */
+  .q-tabs{gap:24px;margin-bottom:26px}
+  .ti{margin-bottom:18px}
+  .ti .c{padding:16px}
+  .contact{gap:32px}
+  .ccard{padding:16px}
+  .f input,.f textarea{padding:15px 16px;font-size:16px}
+  form .btn{width:100%;justify-content:center}
+
+  /* Menu: bigger tap targets */
+  .mmenu.open{padding:6px var(--gutter) 14px}
+  .mmenu a{padding:13px 0;font-size:16px;border-bottom:1px solid var(--line)}
+  .mmenu a:last-child{border-bottom:0}
+
+  /* Back-to-top button: smaller, out of the text */
+  .up{width:40px;height:40px;right:14px}
+  .up.show{bottom:16px}
+
+  /* Case studies */
+  .cs-hero{padding:92px 0 28px}
+  .cs-hero .lead{font-size:16px;margin:14px 0 24px}
+  .cover{margin-top:24px}
+  .cs-body{padding-top:36px}
+  .chap{padding-bottom:48px}
+  .quote{font-size:16.5px;padding:18px 20px}
+  .next{padding:22px}
+  .next h3{font-size:20px}
+  footer{margin-top:48px}
+  .ft ul{gap:10px 18px;font-size:14px}
+}
+@media (max-width:640px){.work .thumb .num{left:auto;right:12px}}
