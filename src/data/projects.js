@@ -342,7 +342,7 @@ export const projects = [
       ['Stack', 'Flutter · Firebase · Gemini (Firebase AI Logic)'],
       ['Method', 'Scrum · 10 sprints in Jira'],
     ],
-    cover: { video: A('walkhadmaa-demo.mp4'), poster: A('wk-demo-poster.jpg'), portrait: true, sound: true },
+    cover: { video: A('walkhadmaa-demo-voice.mp4'), poster: A('wk-demo-poster.jpg'), portrait: true, sound: true },
     parts: {
       ux: { label: 'UX/UI design', intro: 'Research, information architecture, flows, low- to high-fidelity screens and a design system — the process that decides what the app should be.' },
       full: { label: 'Development', intro: 'Architecture, Scrum delivery and the engineering problems of shipping a secure two-sided app on a free Firebase plan.' },
