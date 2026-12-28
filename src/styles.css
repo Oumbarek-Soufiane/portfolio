@@ -639,3 +639,17 @@ main p a{color:var(--accent);font-weight:500;text-decoration:underline;text-unde
   .ft ul{gap:10px 18px;font-size:14px}
 }
 @media (max-width:640px){.work .thumb .num{left:auto;right:12px}}
+/* portrait (4:5) cover video */
+.cover.portrait{background:linear-gradient(135deg,#0052cc,#0065ff);display:flex;justify-content:center;padding:28px 0}
+.cover.portrait video{width:auto;max-width:100%;height:min(78vh,760px);aspect-ratio:4/5;background:transparent;border-radius:14px}
+
+/* "Play with sound" on narrated cover videos */
+.cover{position:relative}
+.sound-on{position:absolute;left:50%;top:22px;white-space:nowrap;transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:8px;
+  padding:12px 20px;border:0;border-radius:999px;background:var(--accent);color:#1a1a1a;font:600 14.5px Poppins,sans-serif;cursor:pointer;
+  box-shadow:0 10px 24px -8px rgba(0,0,0,.55);animation:pulseSound 2s ease-in-out infinite}
+.sound-on svg{width:18px;height:18px}
+@keyframes pulseSound{50%{transform:translateX(-50%) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.sound-on{animation:none}}
+@media (max-width:640px){.cover.portrait{padding:16px 0}.cover.portrait video{height:auto;width:88%}}
+@media (max-width:640px){.sound-on{top:12px;padding:10px 16px;font-size:13.5px}}

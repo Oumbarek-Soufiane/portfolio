@@ -1,6 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon, hasIcon } from './icons.jsx';
 import { projects } from './data/projects.js';
+
+/* Browsers only autoplay muted video: a narrated cover starts silent and offers a clear "sound on" button. */
+function CoverVideo({ cover }) {
+  const [muted, setMuted] = useState(true);
+  const ref = useRef(null);
+  const soundOn = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = false;
+    v.currentTime = 0;
+    v.play().catch(() => {});
+    setMuted(false);
+  };
+  return (
+    <>
+      <video ref={ref} src={cover.video} poster={cover.poster} muted={muted} loop playsInline autoPlay controls preload="metadata"
+        onVolumeChange={(e) => setMuted(e.currentTarget.muted)} />
+      {cover.sound && muted && (
+        <button className="sound-on" onClick={soundOn}><Icon name="volume" />Play with sound</button>
+      )}
+    </>
+  );
+}
 
 function Fig({ src, title, cap, onZoom }) {
   return (
@@ -241,11 +264,11 @@ export default function CaseStudy({ p, go, onZoom, focus }) {
           <p className="lead" dangerouslySetInnerHTML={{ __html: p.lead }} />
           <div className="meta">{p.meta.map(([k, v]) => <div key={k}><small>{k}</small>{v.startsWith('<a ') ? <b dangerouslySetInnerHTML={{ __html: v }} /> : <b>{v}</b>}</div>)}</div>
           {p.video && <a className="btn ghost yt-link" href={p.video} target="_blank" rel="noopener">Watch the demo on YouTube <Icon name="arrow" /></a>}
-          <div className="cover">
+          <div className={'cover' + (p.cover.portrait ? ' portrait' : '')}>
             {p.cover.youtube
               ? <iframe className="yt" src={`https://www.youtube-nocookie.com/embed/${p.cover.youtube}?rel=0`} title={`${p.title} — demo video`} loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowFullScreen />
               : p.cover.video
-              ? <video src={p.cover.video} poster={p.cover.poster} muted loop playsInline autoPlay controls preload="metadata" />
+              ? <CoverVideo cover={p.cover} />
               : <img src={p.cover.img} alt={p.title} onClick={() => onZoom(p.cover.img)} />}
           </div>
         </div>
